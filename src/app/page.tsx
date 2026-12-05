@@ -6,6 +6,11 @@ const image = (id: string, width = 1400) => `https://images.unsplash.com/${id}?a
 
 const stories = [
   {
+    category: 'ESPORTE', title: 'Seleção perde para o Japão por 4 a 3',
+    summary: 'A seleção brasileira feminina perdeu para o Japão por 4 a 3 em Okayama, na madrugada de 5 de dezembro, no último compromisso de 2026. Gols do Brasil: Priscila, Gio Garbelini e Raissa Bahia. Agora é preparação para a Copa de 2027, no Brasil.',
+    date: '05 DEZ, 2026', source: 'UOL', sourceUrl: 'https://facebook.com/100085672534825/posts/pfbid0uNaYCGEEFXoA2DS8VJfVjkimhNj3ANP8EqgSqk3SUHEitrvqJS7GkaJXs2DraK9fl/', image: 'photo-1522778119026-d647f0596c20', alt: 'Jogadoras disputam uma partida de futebol em um estádio, em imagem ilustrativa',
+  },
+  {
     category: 'DINHEIRO PÚBLICO', title: 'PEC do ajuste fiscal deve prever corte de até 30% nas emendas',
     summary: 'Proposta em discussão mira as emendas parlamentares obrigatórias e promete preservar gastos sociais. O texto ainda depende de articulação no Congresso.',
     date: '02 DEZ, 2026', source: 'Folha de S.Paulo', sourceUrl: 'https://www1.folha.uol.com.br/mercado/2026/12/pec-do-ajuste-fiscal-deve-prever-corte-de-emendas-e-contencao-na-previdencia-se-divida-publica-subir.shtml', image: 'photo-1529107386315-e1a2ed48a620', alt: 'Plenário parlamentar em imagem ilustrativa',
@@ -27,8 +32,8 @@ const stories = [
   },
 ]
 
-const featured = stories[0]
-const storyIds = ['ajuste-fiscal', 'seguranca-publica', 'dosimetria', 'corinthians']
+const featured = stories[1]
+const storyIds = ['selecao-feminina', 'ajuste-fiscal', 'seguranca-publica', 'dosimetria', 'corinthians']
 
 function Brand() {
   return <Link href="#inicio" className="brand" aria-label="Info Central, início"><span className="brand-name">INFO<span>CENTRAL</span></span></Link>
