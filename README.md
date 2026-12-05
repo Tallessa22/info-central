@@ -18,5 +18,6 @@ npm run build
 npm start
 ```
 
-O projeto está conectado à Vercel para deploy automático na branch `main`.
+## Deploy na Vercel
 
+Importe este repositório na equipe desejada da Vercel, configure a branch `main` como Production Branch e confirme o framework Next.js. Depois de conectar o GitHub, cada push na `main` publica uma nova versão.
