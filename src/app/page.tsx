@@ -34,7 +34,7 @@ const videoItems = [
 ]
 
 function Brand() {
-  return <Link href="#inicio" className="brand" aria-label="Info Central, início"><span className="brand-mark">IC<span>.</span></span><span className="brand-name">INFO<span>CENTRAL</span></span></Link>
+  return <Link href="#inicio" className="brand" aria-label="Info Central, início"><span className="brand-name">INFO<span>CENTRAL</span></span></Link>
 }
 
 function SectionHeading({ eyebrow, title, href, linkLabel = 'Ver todas' }: { eyebrow: string; title: string; href?: string; linkLabel?: string }) {
