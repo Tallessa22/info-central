@@ -1,6 +1,6 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import { ArrowRight, ArrowUpRight, Headphones, Radio, TrendingUp } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, Headphones, Play, Radio, TrendingUp } from 'lucide-react'
 
 const image = (id: string, width = 1400) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${width}&q=82`
 
@@ -54,8 +54,33 @@ export default function Home() {
 
     <section className="video-section" id="videos">
       <div className="wrap">
-        <SectionHeading eyebrow="INFO CENTRAL" title="Vídeos" />
-        <p>Os próximos vídeos do canal serão publicados aqui.</p>
+        <SectionHeading eyebrow="INFO CENTRAL" title="Vídeos" href="https://www.instagram.com/centralnewssp" linkLabel="Ver canal" />
+        <article className="video-card">
+          <a
+            href="https://facebook.com/reel/1138033099015429/"
+            target="_blank"
+            rel="noreferrer"
+            className="block rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+          >
+            <div className="video-poster">
+              <Image
+                src={image(featured.image, 700)}
+                alt=""
+                fill
+                sizes="240px"
+                className="cover-image"
+              />
+              <div className="video-vignette" />
+              <span className="video-label">CAPA ILUSTRATIVA</span>
+              <span className="play-button" aria-hidden="true"><Play size={19} fill="currentColor" /></span>
+              <span className="video-duration" aria-label="Duração de 40 segundos">0:40</span>
+            </div>
+            <div className="video-copy">
+              <h3>Ajuste fiscal: entenda a proposta</h3>
+              <span className="mt-2 inline-block !text-xs !text-white">Assistir no Facebook <ArrowUpRight size={13} className="inline" aria-hidden="true" /></span>
+            </div>
+          </a>
+        </article>
       </div>
     </section>
 
