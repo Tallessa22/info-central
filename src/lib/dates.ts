@@ -13,3 +13,14 @@ export function displayTimestamp(value: string) {
   const date = new Date(hasTime ? value : value + 'T12:00:00Z')
   return day.format(date) + (hasTime ? ', às ' + clock.format(date) : '')
 }
+
+const localDay = new Intl.DateTimeFormat('en-CA', {
+  year: 'numeric', month: '2-digit', day: '2-digit', timeZone,
+})
+
+export function publicationDay(article: Article) {
+  const value = editorialTimestamp(article)
+  if (!value.includes('T')) return value
+  const parts = localDay.formatToParts(new Date(value))
+  return ['year', 'month', 'day'].map((key) => parts.find(({ type }) => type === key)?.value).join('-')
+}

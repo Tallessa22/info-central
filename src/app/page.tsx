@@ -7,6 +7,7 @@ import { EDITORIAL_LINKS, SearchForm, REDACAO_EMAIL } from '@/app/_components/Po
 import CategoryLabels from '@/app/_components/CategoryLabels'
 import MobileCategories from '@/app/_components/MobileCategories'
 import { FACEBOOK_PAGE, photoBlur } from '@/lib/media'
+import { publicationDay } from '@/lib/dates'
 
 const newest = newestFirst(Array.from(new Map(articles.map((item) => [item.slug, item])).values()))
 const featured = articles.find(({ slug }) => slug === 'ajuste-fiscal-emendas')!
@@ -47,7 +48,7 @@ export default function Home() {
       <Link className="story-card-link" href={articlePath(story.slug)} aria-labelledby={`titulo-${story.slug}`}>
         <div className="story-image"><Image src={articleImage(story, 900)} alt={story.alt} fill placeholder="blur" blurDataURL={photoBlur(story.image)} sizes="(max-width: 620px) 38vw, (max-width: 900px) 50vw, 25vw" className="cover-image" /><span className="story-number">{String(index + 1).padStart(2, '0')}</span></div>
         <div className="story-body [&_p]:!text-sm [&_time]:!text-xs">
-          <div className="story-topline"><CategoryLabels article={story} /><time dateTime={story.date}>{cardDate.format(new Date(story.date + 'T12:00:00Z')).toUpperCase()}</time></div>
+          <div className="story-topline"><CategoryLabels article={story} /><time dateTime={publicationDay(story)}>{cardDate.format(new Date(publicationDay(story) + 'T12:00:00Z')).toUpperCase()}</time></div>
           <h3 id={`titulo-${story.slug}`}>{story.title}</h3><p>{story.summary}</p>
           <span className="story-status">{story.status}</span><span className="story-more" aria-hidden="true"><ArrowRight size={17} /></span>
         </div>

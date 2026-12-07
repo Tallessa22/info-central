@@ -4,7 +4,7 @@ export type Article = {
   title: string
   summary: string
   date: string
-  /** ISO 8601 with offset. Only use null when a legacy publication time cannot be recovered. */
+  /** Original editorial publication: YYYY-MM-DD, or ISO 8601 with offset if the time is verified. */
   publishedAt: string | null
   updatedAt?: string
   correction?: string
@@ -32,7 +32,7 @@ const cc2 = 'https://creativecommons.org/licenses/by/2.0/'
 
 export const articles: Article[] = [
   {
-    slug: 'triplex-guaruja-penhora', category: 'JUSTIÇA', date: '2026-12-06', publishedAt: '2026-12-07T08:03:17-03:00',
+    slug: 'triplex-guaruja-penhora', category: 'JUSTIÇA', date: '2026-12-06', publishedAt: '2026-12-06T22:34:59-03:00',
     updatedAt: '2026-12-07T09:06:19-03:00', correction: 'Acrescentamos a consulta pública ao processo e reportagens que cobriram a decisão. A íntegra da ordem não está no andamento público.',
     title: 'Justiça penhora até R$ 1,53 milhão do leilão do tríplex do Guarujá',
     summary: 'O dinheiro vem do leilão do tríplex, mas a dívida da antiga OAS com o espólio de Marisa Letícia é de outro apartamento.',
@@ -54,7 +54,7 @@ export const articles: Article[] = [
     related: ['lei-dosimetria-stf', 'ajuste-fiscal-emendas'],
   },
   {
-    slug: 'leiloes-baterias-energia', category: 'TECNOLOGIA', date: '2026-12-05', publishedAt: '2026-12-07T08:03:17-03:00',
+    slug: 'leiloes-baterias-energia', category: 'TECNOLOGIA', date: '2026-12-05', publishedAt: '2026-12-05',
     title: 'Leilões de baterias contratam 93 projetos de armazenamento de energia',
     summary: 'Projetos somam 2.997 MW; o suprimento está previsto para agosto de 2028, com habilitação ainda pendente.',
     status: 'Resultado provisório',
@@ -72,7 +72,7 @@ export const articles: Article[] = [
     related: ['pl-big-techs-cade', 'ajuste-fiscal-emendas'],
   },
   {
-    slug: 'brasil-japao-selecao-feminina', category: 'ESPORTE', date: '2026-12-05', publishedAt: '2026-12-07T08:03:17-03:00',
+    slug: 'brasil-japao-selecao-feminina', category: 'ESPORTE', date: '2026-12-05', publishedAt: '2026-12-05T08:45:06-03:00',
     title: 'Seleção feminina perde para o Japão por 4 a 3 no último jogo de 2026',
     summary: 'Priscila, Gio Garbelini e Raissa Bahia marcaram para o Brasil em Okayama; o próximo foco é a Copa de 2027.',
     status: 'Partida encerrada',
@@ -91,7 +91,7 @@ export const articles: Article[] = [
     related: ['palmeiras-penta-copa-do-brasil', 'yuri-alberto-rescisao-corinthians'],
   },
   {
-    slug: 'ajuste-fiscal-emendas', category: 'DINHEIRO PÚBLICO', date: '2026-12-02', publishedAt: '2026-12-07T08:03:17-03:00',
+    slug: 'ajuste-fiscal-emendas', category: 'DINHEIRO PÚBLICO', date: '2026-12-02', publishedAt: '2026-12-02',
     updatedAt: '2026-12-07T09:19:37-03:00', correction: 'Trocamos a capa por uma foto do plenário do Senado. Conferimos a previsão de envio no Senado e na Câmara. A proposta segue em discussão, aguardando confirmação do protocolo. Também alinhamos a atribuição sobre a relatoria à fonte publicada.',
     title: 'PEC do ajuste fiscal prevê corte de até 30% nas emendas, mas ainda está em discussão',
     summary: 'Proposta deve preservar os pisos de saúde e educação; texto final e aprovação no Congresso ainda não estão confirmados.',
@@ -116,7 +116,7 @@ export const articles: Article[] = [
     related: ['mp-ministerio-seguranca-publica', 'pl-big-techs-cade'],
   },
   {
-    slug: 'mp-ministerio-seguranca-publica', category: 'POLÍTICA', date: '2026-12-04', publishedAt: '2026-12-07T08:03:17-03:00',
+    slug: 'mp-ministerio-seguranca-publica', category: 'POLÍTICA', date: '2026-12-04', publishedAt: '2026-12-04',
     title: 'Medida provisória cria Ministério da Segurança Pública',
     summary: 'Geraldo Alckmin assume a partir de janeiro de 2027; Polícia Federal, PRF e Polícia Penal passam para a nova pasta.',
     status: 'MP publicada; início previsto para janeiro',
@@ -136,7 +136,7 @@ export const articles: Article[] = [
     related: ['ajuste-fiscal-emendas', 'pl-big-techs-cade'],
   },
   {
-    slug: 'lei-dosimetria-stf', category: 'STF', date: '2026-12-04', publishedAt: '2026-12-07T08:03:17-03:00', updatedAt: '2026-12-07T09:06:19-03:00',
+    slug: 'lei-dosimetria-stf', category: 'STF', date: '2026-12-04', publishedAt: '2026-12-04', updatedAt: '2026-12-07T09:06:19-03:00',
     correction: 'Em 6 de dezembro, o placar passou de 5 a 0 para 6 a 0, com o voto de Flávio Dino. O resumo foi revisado para deixar claro que o placar é parcial.',
     keyPoints: ['Em 6 de dezembro, o STF formou maioria parcial de 6 a 0, após o voto de Flávio Dino.', 'A lei segue suspensa. O julgamento virtual vai até 15 de dezembro e os votos podem mudar.', 'A lei pode beneficiar Jair Bolsonaro e outros 454 condenados. A redução não é automática.'],
     title: 'STF forma maioria de 6 a 0 pela validade da Lei da Dosimetria',
@@ -158,7 +158,7 @@ export const articles: Article[] = [
     related: ['triplex-guaruja-penhora', 'mp-ministerio-seguranca-publica'],
   },
   {
-    slug: 'yuri-alberto-rescisao-corinthians', category: 'ESPORTE', date: '2026-12-03', publishedAt: '2026-12-07T08:03:17-03:00',
+    slug: 'yuri-alberto-rescisao-corinthians', category: 'ESPORTE', date: '2026-12-03', publishedAt: '2026-12-03',
     title: 'Yuri Alberto pede na Justiça a rescisão do contrato com o Corinthians',
     summary: 'Atacante alega atrasos nos pagamentos; ele terminou 2026 como artilheiro do clube, com 11 gols.',
     status: 'Pedido de rescisão; decisão não confirmada',
@@ -178,7 +178,7 @@ export const articles: Article[] = [
     related: ['palmeiras-penta-copa-do-brasil', 'brasil-japao-selecao-feminina'],
   },
   {
-    slug: 'pl-big-techs-cade', category: 'TECNOLOGIA / POLÍTICA', date: '2026-12-06', publishedAt: '2026-12-07T08:03:17-03:00',
+    slug: 'pl-big-techs-cade', category: 'TECNOLOGIA / POLÍTICA', date: '2026-12-06', publishedAt: '2026-12-06',
     title: 'Câmara aprova projeto que amplia a fiscalização das big techs pelo Cade',
     summary: 'Texto aprovado por 311 a 160 vai ao Senado; a proposta trata de concorrência, não de moderação de conteúdo.',
     status: 'Aprovado na Câmara; ainda não é lei',
@@ -202,7 +202,7 @@ export const articles: Article[] = [
     related: ['leiloes-baterias-energia', 'ajuste-fiscal-emendas'],
   },
   {
-    slug: 'palmeiras-penta-copa-do-brasil', category: 'ESPORTE', date: '2026-12-06', publishedAt: '2026-12-07T08:03:17-03:00',
+    slug: 'palmeiras-penta-copa-do-brasil', category: 'ESPORTE', date: '2026-12-06', publishedAt: '2026-12-06',
     title: 'Palmeiras vence o Grêmio por 2 a 1 e conquista a quinta Copa do Brasil',
     summary: 'Flaco López e Jhon Arias marcaram no Mané Garrincha; o clube estreia na Intercontinental em 9 de dezembro.',
     status: 'Título confirmado',

@@ -38,7 +38,7 @@ O navegador envia apenas a `POST /api/contato` ou `POST /api/newsletter`. O serv
 
 ## Cadastro editorial das matérias
 
-O conteúdo fica em `src/lib/articles.ts`. O campo `date` é a data editorial usada no arquivo. Para toda matéria completa nova, preencha `publishedAt` com a **data e hora reais da publicação**, no padrão ISO 8601 com fuso explícito (por exemplo, `YYYY-MM-DDTHH:mm:ss-03:00`). Use `null` apenas em matérias legadas cuja data e hora reais não sejam recuperáveis. As publicações iniciais das matérias legadas estão nos commits `c646d8a` e `16eaec5` (maioridade penal). Não promova datas temáticas ou de apuração a horários de publicação.
+O conteúdo fica em `src/lib/articles.ts`. O campo `publishedAt` registra a publicação original da notícia na Info Central e é usado tanto pelo card da home quanto pela matéria. Use `YYYY-MM-DD` quando só a data estiver documentada, ou ISO 8601 com fuso explícito quando houver uma hora verificável da publicação original. O campo `date` preserva a mesma data civil para o arquivo e serve de fallback legado. Não use a hora de um commit de migração ou de criação tardia da página interna como se fosse a hora em que a notícia foi publicada.
 
 Se houver alteração editorial, preencha `updatedAt` com a data e hora reais da atualização, também com fuso explícito. Para corrigir uma informação incorreta, acrescente uma nota no campo `correction`, explicando objetivamente o que mudou; a nota entra no registro público de correções.
 
