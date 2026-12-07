@@ -1,0 +1,221 @@
+export type Article = {
+  slug: string
+  category: string
+  title: string
+  summary: string
+  date: string
+  time?: string
+  updated?: string
+  status: string
+  image: string
+  alt: string
+  caption: string
+  credit: string
+  lead: string
+  sections: { heading: string; paragraphs: string[] }[]
+  sources: { name: string; url: string }[]
+  related: string[]
+}
+
+export const SITE_URL = 'https://info-central.vercel.app'
+export const SPOTIFY_URL = 'https://open.spotify.com/show/6b0Z3EH6ovpnc1wL0Ya0ta'
+
+const housing = 'photo-1486406146926-c627a92ad1ab'
+const football = 'photo-1522778119026-d647f0596c20'
+const parliament = 'photo-1529107386315-e1a2ed48a620'
+const court = 'photo-1589829545856-d10d557cf95f'
+
+export const articles: Article[] = [
+  {
+    slug: 'triplex-guaruja-penhora', category: 'JUSTIÇA', date: '2026-12-06',
+    title: 'Justiça penhora até R$ 1,53 milhão do leilão do tríplex do Guarujá',
+    summary: 'O dinheiro vem do leilão do tríplex, mas a dívida da antiga OAS com o espólio de Marisa Letícia é de outro apartamento.',
+    status: 'Penhora determinada; pagamento não confirmado',
+    image: housing, alt: 'Vista de um edifício', caption: 'Edifício usado para ilustrar o tema. Não é o imóvel citado na decisão.', credit: 'Unsplash',
+    lead: 'A Justiça de São Paulo determinou a penhora de até R$ 1.530.455,01 dos recursos do leilão do tríplex do Guarujá para garantir o pagamento de uma dívida da antiga OAS com o espólio de Marisa Letícia. A decisão é de 17 de novembro de 2026 e foi divulgada em 2 de dezembro. O valor é o limite do bloqueio, não uma quantia já paga.',
+    sections: [
+      { heading: 'De onde veio a dívida?', paragraphs: ['Segundo a apuração do Aos Fatos, a cobrança diz respeito ao apartamento 141-A, que Marisa Letícia comprou em 2005. Esse apartamento não é o tríplex. A origem do dinheiro bloqueado e a origem da dívida são diferentes.'] },
+      { heading: 'Qual é o papel de Lula no processo?', paragraphs: ['Lula atua como inventariante, ou seja, representa o espólio. A decisão não o reconhece como proprietário do tríplex e não concede indenização pela prisão.'] },
+      { heading: 'O que muda para você', paragraphs: ['Se você viu que o valor vinha do tríplex, isso descreve de onde saem os recursos bloqueados. Não quer dizer que a cobrança se refira à compra do tríplex.'] },
+      { heading: 'O que vem agora', paragraphs: ['O pagamento ao espólio não está confirmado. A ordem de penhora, por si só, não é a transferência dos recursos.'] },
+    ],
+    sources: [
+      { name: 'Boatos.org · checagem da decisão e do valor', url: 'https://www.boatos.org/politica/bloqueio-de-r-15-milhao-do-triplex-prova-que-lula-era-dono-do-imovel.html' },
+      { name: 'Aos Fatos · diferença entre os imóveis', url: 'https://www.aosfatos.org/noticias/lula-acionou-justica-para-receber-dinheiro-de-outro-apartamento-e-nao-do-triplex-da-lava-jato/' },
+    ],
+    related: ['lei-dosimetria-stf', 'ajuste-fiscal-emendas'],
+  },
+  {
+    slug: 'leiloes-baterias-energia', category: 'TECNOLOGIA', date: '2026-12-05',
+    title: 'Leilões de baterias contratam 93 projetos de armazenamento de energia',
+    summary: 'Projetos somam 2.997 MW; o suprimento está previsto para agosto de 2028, com habilitação ainda pendente.',
+    status: 'Resultado provisório',
+    image: 'photo-1509391366360-2e959784a276', alt: 'Painéis solares ao ar livre', caption: 'Painéis solares ilustram o uso de baterias na rede. A foto não mostra um projeto contratado.', credit: 'Unsplash',
+    lead: 'O Brasil selecionou 93 projetos de armazenamento de energia em leilões realizados em 2 e 4 de dezembro de 2026. Segundo o Ministério de Minas e Energia (MME), eles somam 2.997 megawatts (MW) de potência e R$ 20,43 bilhões em investimentos. O resultado ainda é provisório porque falta concluir a habilitação.',
+    sections: [
+      { heading: 'Como funciona?', paragraphs: ['As baterias armazenam energia para devolver à rede quando ela for necessária. Isso permite, por exemplo, usar mais tarde a energia solar gerada durante o dia. Os 2.997 MW são a potência somada dos projetos, não o volume de energia armazenada.'] },
+      { heading: 'Quanto se estima economizar?', paragraphs: ['Segundo o MME, a economia estimada é de R$ 45,01 bilhões em relação aos valores máximos dos leilões ao longo dos contratos. É uma projeção para o período contratual, não um desconto já aplicado na conta de luz.'] },
+      { heading: 'O que muda para você', paragraphs: ['A mudança é na forma como a rede pode guardar e entregar energia em horários diferentes. O resultado dos leilões não informa uma redução imediata para cada consumidor.'] },
+      { heading: 'O que vem agora', paragraphs: ['Os contratos têm prazo de 15 anos. O início do suprimento está previsto para 1º de agosto de 2028.'] },
+      { heading: 'O que ainda não se sabe', paragraphs: ['A habilitação ainda está pendente, segundo a CNN Brasil. Os números divulgados são do resultado provisório.'] },
+    ],
+    sources: [{ name: 'MME · resultado e investimentos dos leilões', url: 'https://www.gov.br/mme/pt-br/assuntos/noticias/dezembro-26/com-alta-competitividade-leilao-de-baterias-contrata-3-gw-e-garante-r-20-bilhoes-em-investimentos' }, { name: 'CNN Brasil · habilitação pendente', url: 'https://www.cnnbrasil.com.br/infra/leiloes-de-baterias-contratam-quase-3-mil-mw-e-movimentam-r-204-bilhoes/' }],
+    related: ['pl-big-techs-cade', 'ajuste-fiscal-emendas'],
+  },
+  {
+    slug: 'brasil-japao-selecao-feminina', category: 'ESPORTE', date: '2026-12-05',
+    title: 'Seleção feminina perde para o Japão por 4 a 3 no último jogo de 2026',
+    summary: 'Priscila, Gio Garbelini e Raissa Bahia marcaram para o Brasil em Okayama; o próximo foco é a Copa de 2027.',
+    status: 'Partida encerrada',
+    image: football, alt: 'Estádio de futebol', caption: 'Vista ilustrativa de um estádio. A imagem não é da partida em Okayama.', credit: 'Unsplash',
+    lead: 'A seleção brasileira feminina perdeu por 4 a 3 para o Japão em Okayama, na madrugada de 5 de dezembro de 2026. Foi o último compromisso do Brasil no ano, segundo a Confederação Brasileira de Futebol (CBF). O time volta o foco para a preparação da Copa de 2027, no Brasil.',
+    sections: [
+      { heading: 'Como foi o jogo?', paragraphs: ['Priscila, Gio Garbelini e Raissa Bahia marcaram os três gols brasileiros. O Japão marcou com Tanikawa, duas vezes, além de Hamano e Ishikawa.'] },
+      { heading: 'Quem decidiu?', paragraphs: ['Tanikawa foi a única jogadora a marcar duas vezes. Seus gols representaram metade dos quatro da seleção japonesa.'] },
+      { heading: 'O que muda para você', paragraphs: ['A partida encerrou o calendário do Brasil em 2026. Para quem acompanha a seleção, o próximo ciclo é a preparação para a Copa.'] },
+      { heading: 'O que vem agora', paragraphs: ['A seleção se prepara para a Copa de 2027, que será no Brasil.'] },
+    ],
+    sources: [{ name: 'CBF · relato da partida em Okayama', url: 'https://www.cbf.com.br/selecao-brasileira/noticias/noticias/selecao-feminina-principal/selecao-feminina-e-superada-pelo-japao-em-okayama' }],
+    related: ['palmeiras-penta-copa-do-brasil', 'yuri-alberto-rescisao-corinthians'],
+  },
+  {
+    slug: 'ajuste-fiscal-emendas', category: 'DINHEIRO PÚBLICO', date: '2026-12-02',
+    title: 'PEC do ajuste fiscal prevê corte de até 30% nas emendas, mas ainda está em discussão',
+    summary: 'Proposta deve preservar os pisos de saúde e educação; texto final e aprovação no Congresso ainda não estão confirmados.',
+    status: 'Proposta em discussão',
+    image: parliament, alt: 'Ambiente parlamentar', caption: 'Imagem ilustrativa sobre a tramitação legislativa. Não retrata a apresentação da PEC.', credit: 'Unsplash',
+    lead: 'O governo articula no Senado uma proposta de emenda à Constituição (PEC) que prevê cortar até 30% das emendas parlamentares para ajustar as contas públicas. A apresentação do texto do senador Jaques Wagner (PT-BA) era esperada para 7 de dezembro de 2026. Enquanto a proposta está em discussão, o corte não vale.',
+    sections: [
+      { heading: 'O que pode mudar?', paragraphs: ['O corte de até 30% se refere às emendas parlamentares, não aos pisos da saúde e da educação. Segundo o SBT News, o presidente Luiz Inácio Lula da Silva barrou mudanças nesses pisos.'] },
+      { heading: 'Quem conduz a PEC?', paragraphs: ['Jaques Wagner é o autor. O senador Camilo Santana (PT-CE) é o relator previsto, segundo apuração do UOL publicada pela Folha. O texto final ainda não foi confirmado.'] },
+      { heading: 'O que muda para você', paragraphs: ['Não há corte em vigor por causa dessa proposta. Se for aprovada nesses termos, ela pode reduzir o volume de recursos destinados por emendas, mas não altera os pisos citados.'] },
+      { heading: 'O que vem agora', paragraphs: ['O governo quer aprovar a proposta ainda em 2026, antes da votação do Orçamento prevista para 17 de dezembro. É uma meta do governo, não uma data de aprovação.'] },
+      { heading: 'O que ainda não se sabe', paragraphs: ['Ainda não está confirmado como ficará o texto final. A economia de até R$ 50 bilhões citada por fontes à imprensa é uma projeção para o ajuste, não um resultado já obtido nem uma estimativa do corte das emendas isoladamente.'] },
+    ],
+    sources: [
+      { name: 'Folha de S.Paulo · proposta e projeções', url: 'https://www1.folha.uol.com.br/mercado/2026/12/pec-do-ajuste-fiscal-deve-prever-corte-de-emendas-e-contencao-na-previdencia-se-divida-publica-subir.shtml' },
+      { name: 'Folha de S.Paulo · autoria e relatoria prevista', url: 'https://www1.folha.uol.com.br/mercado/2026/12/camilo-santana-vai-relatar-nova-pec-do-ajuste-fiscal-no-senado.shtml' },
+      { name: 'SBT News · pisos de saúde e educação', url: 'https://sbtnews.sbt.com.br/noticia/politica/ajuste-fiscal-lula-barra-mudancas-em-saude-e-educacao' },
+      { name: 'CNN Brasil · previsão de envio e calendário', url: 'https://www.cnnbrasil.com.br/economia/money/macroeconomia/governo-deve-enviar-pec-do-ajuste-fiscal-ao-congresso-nesta-segunda-7/' },
+    ],
+    related: ['mp-ministerio-seguranca-publica', 'pl-big-techs-cade'],
+  },
+  {
+    slug: 'mp-ministerio-seguranca-publica', category: 'POLÍTICA', date: '2026-12-04',
+    title: 'Medida provisória cria Ministério da Segurança Pública',
+    summary: 'Geraldo Alckmin assume a partir de janeiro de 2027; Polícia Federal, PRF e Polícia Penal passam para a nova pasta.',
+    status: 'MP publicada; início previsto para janeiro',
+    image: 'photo-1523995462485-3d171b5c8fa9', alt: 'Jornais impressos empilhados', caption: 'Imagem de arquivo para ilustrar a cobertura da medida provisória.', credit: 'Unsplash',
+    lead: 'O governo federal criou o Ministério da Segurança Pública por meio da Medida Provisória 1.405/2026, publicada em dezembro. A nova pasta reúne a Polícia Federal, a Polícia Rodoviária Federal e a Polícia Penal, que saem do Ministério da Justiça. Segundo a Agência Senado, Geraldo Alckmin assume a pasta a partir de janeiro de 2027.',
+    sections: [
+      { heading: 'O que mudou?', paragraphs: ['A medida separa as estruturas de Justiça e de Segurança Pública. A Polícia Federal (PF), a Polícia Rodoviária Federal (PRF) e a Polícia Penal passam para o novo ministério.'] },
+      { heading: 'Quem é afetado?', paragraphs: ['Além de transferir os órgãos, a MP cria 1.000 cargos na PRF. Esse número corresponde a cargos criados, não a policiais já contratados.'] },
+      { heading: 'O que muda para você', paragraphs: ['A mudança anunciada é de estrutura federal: as forças citadas passam a responder à nova pasta. A criação dos cargos, por si só, não confirma admissões imediatas.'] },
+      { heading: 'O que vem agora', paragraphs: ['A previsão é que o ministério comece a funcionar em janeiro de 2027, sob o comando de Alckmin.'] },
+    ],
+    sources: [
+      { name: 'Congresso Nacional · MP 1.405/2026', url: 'https://www.congressonacional.leg.br/materias/medidas-provisorias/-/mpv/176732' },
+      { name: 'Agência Senado · estrutura e início da pasta', url: 'https://www12.senado.leg.br/noticias/materias/2026/12/04/pais-volta-a-ter-ministerio-da-seguranca-publica' },
+    ],
+    related: ['ajuste-fiscal-emendas', 'pl-big-techs-cade'],
+  },
+  {
+    slug: 'lei-dosimetria-stf', category: 'STF', date: '2026-12-04', updated: '2026-12-06',
+    title: 'STF forma maioria de 6 a 0 pela validade da Lei da Dosimetria',
+    summary: 'Flávio Dino deu o sexto voto; julgamento virtual segue até 15 de dezembro e a lei permanece suspensa.',
+    status: 'Maioria parcial; lei suspensa',
+    image: court, alt: 'Figura da Justiça com uma balança', caption: 'A balança representa a Justiça. Não é um registro da votação no STF.', credit: 'Unsplash',
+    lead: 'O Supremo Tribunal Federal (STF) formou maioria de 6 a 0 pela validade da Lei 15.402/2026 no plenário virtual, após o voto do ministro Flávio Dino em 6 de dezembro. O resultado é parcial: o julgamento continua, os votos podem mudar e a lei ainda está suspensa.',
+    sections: [
+      { heading: 'O que diz a lei?', paragraphs: ['A norma permite reduzir de um terço a dois terços a pena por crimes contra as instituições democráticas cometidos em contexto de multidão. Esse redutor não se aplica a quem liderou ou financiou esses atos.'] },
+      { heading: 'Quem pode ser afetado?', paragraphs: ['Segundo a Agência Brasil, a lei pode repercutir nas penas do ex-presidente Jair Bolsonaro, condenado a 27 anos e 3 meses, e de outros 454 condenados. O número diz respeito a pessoas potencialmente afetadas, não a reduções já concedidas.'] },
+      { heading: 'O que muda para você', paragraphs: ['O placar parcial não recalculou nenhuma pena. Se a norma voltar a produzir efeitos, a redução depende de análise individual em cada caso.'] },
+      { heading: 'O que vem agora', paragraphs: ['O julgamento virtual tem encerramento previsto para 15 de dezembro. Até lá, os votos podem mudar.'] },
+      { heading: 'O que ainda não se sabe', paragraphs: ['O resultado final do julgamento e o impacto sobre cada condenação ainda não estão confirmados.'] },
+    ],
+    sources: [
+      { name: 'Agência Brasil · maioria após o voto de Flávio Dino', url: 'https://agenciabrasil.ebc.com.br/justica/noticia/2026-12/stf-forma-maioria-favor-da-lei-da-dosimetria' },
+      { name: 'Câmara · texto da Lei 15.402/2026', url: 'https://www2.camara.leg.br/legin/fed/lei/2026/lei-15402-8-maio-2026-799086-publicacaooriginal-179231-pl.html' },
+    ],
+    related: ['triplex-guaruja-penhora', 'mp-ministerio-seguranca-publica'],
+  },
+  {
+    slug: 'yuri-alberto-rescisao-corinthians', category: 'ESPORTE', date: '2026-12-03',
+    title: 'Yuri Alberto pede na Justiça a rescisão do contrato com o Corinthians',
+    summary: 'Atacante alega atrasos nos pagamentos; ele terminou 2026 como artilheiro do clube, com 11 gols.',
+    status: 'Pedido de rescisão; decisão não confirmada',
+    image: football, alt: 'Estádio de futebol', caption: 'Vista ilustrativa de um estádio. A imagem não registra o jogador nem o processo.', credit: 'Unsplash',
+    lead: 'Yuri Alberto acionou a Justiça do Trabalho para pedir a rescisão de seu contrato com o Corinthians, alegando atrasos nos pagamentos, conforme reportagem da CNN Brasil. O pedido foi noticiado em 3 de dezembro de 2026 e não significa que o vínculo já tenha sido encerrado.',
+    sections: [
+      { heading: 'O que o jogador pede?', paragraphs: ['O atacante quer o encerramento do contrato pela via judicial. Os atrasos são a alegação que fundamenta o pedido; o resultado da ação ainda não está confirmado.'] },
+      { heading: 'O que muda na temporada?', paragraphs: ['Yuri Alberto terminou 2026 como artilheiro do Corinthians. Os 11 gols se referem ao total do atacante pelo clube no ano, segundo o UOL.'] },
+      { heading: 'O que muda para você', paragraphs: ['Para quem acompanha o elenco, o fato confirmado é o pedido. Ele não equivale à saída do atacante do clube.'] },
+      { heading: 'O que vem agora', paragraphs: ['O pedido ainda depende de análise na Justiça do Trabalho. O desfecho não está confirmado.'] },
+    ],
+    sources: [
+      { name: 'CNN Brasil · pedido na Justiça do Trabalho', url: 'https://www.cnnbrasil.com.br/esportes/futebol/corinthians/yuri-alberto-pede-rescisao-com-o-corinthians-por-atrasos-salariais/' },
+      { name: 'UOL Esporte · desempenho de Yuri Alberto em 2026', url: 'https://www.uol.com.br/esporte/futebol/ultimas-noticias/2026/12/05/yuri-alberto-desempenho-corinthians-rescisao.ghtm' },
+    ],
+    related: ['palmeiras-penta-copa-do-brasil', 'brasil-japao-selecao-feminina'],
+  },
+  {
+    slug: 'pl-big-techs-cade', category: 'TECNOLOGIA / POLÍTICA', date: '2026-12-06',
+    title: 'Câmara aprova projeto que amplia a fiscalização das big techs pelo Cade',
+    summary: 'Texto aprovado por 311 a 160 vai ao Senado; a proposta trata de concorrência, não de moderação de conteúdo.',
+    status: 'Aprovado na Câmara; ainda não é lei',
+    image: parliament, alt: 'Ambiente parlamentar', caption: 'Imagem ilustrativa sobre atividade legislativa. Não retrata a votação do projeto.', credit: 'Unsplash',
+    lead: 'A Câmara dos Deputados aprovou em Brasília, em 3 de dezembro de 2026, o PL 4.675/2025, que cria no Cade uma superintendência para fiscalizar os mercados digitais. Foram 311 votos a favor, 160 contra e 2 abstenções. A proposta segue para o Senado e ainda não é lei.',
+    sections: [
+      { heading: 'O que foi aprovado?', paragraphs: ['O projeto cria uma estrutura no Conselho Administrativo de Defesa Econômica (Cade) para acompanhar a concorrência nos mercados digitais. O placar registra a votação na Câmara, não a conclusão da tramitação.'] },
+      { heading: 'Quem pode ser afetado?', paragraphs: ['A proposta pode alcançar empresas como Google, Meta, Amazon, Apple e Microsoft. A aplicação a cada empresa não está confirmada.'] },
+      { heading: 'O que muda para você', paragraphs: ['A proposta trata de concorrência econômica. Não muda a moderação de publicações nem autoriza censura nas redes. Como não é lei, sua aprovação na Câmara não aciona novas regras por si só.'] },
+      { heading: 'O que vem agora', paragraphs: ['O texto vai ao Senado. O Conselho de Comunicação Social marcou audiência sobre concorrência entre plataformas para 7 de dezembro, às 9h30, com participação prevista de Diogo Thomson de Andrade, presidente interino do Cade, e Fabrício da Mota Alves, da Anatel.'] },
+      { heading: 'O que ainda não se sabe', paragraphs: ['O texto final e a data de uma eventual entrada em vigor ainda não estão confirmados.'] },
+    ],
+    sources: [
+      { name: 'Câmara dos Deputados · sessão e placar', url: 'https://www.camara.leg.br/evento-legislativo/85631' },
+      { name: 'Congresso Nacional · tramitação do PL 4.675/2025', url: 'https://www.congressonacional.leg.br/materias/materias-bicamerais/-/ver/pl-4675-2025' },
+      { name: 'Agência Senado · audiência pública', url: 'https://www12.senado.leg.br/noticias/materias/2026/12/04/conselho-de-comunicacao-debate-concorrencia-entre-plataformas-digitais' },
+    ],
+    related: ['leiloes-baterias-energia', 'ajuste-fiscal-emendas'],
+  },
+  {
+    slug: 'palmeiras-penta-copa-do-brasil', category: 'ESPORTE', date: '2026-12-06',
+    title: 'Palmeiras vence o Grêmio por 2 a 1 e conquista a quinta Copa do Brasil',
+    summary: 'Flaco López e Jhon Arias marcaram no Mané Garrincha; o clube estreia na Intercontinental em 9 de dezembro.',
+    status: 'Título confirmado',
+    image: football, alt: 'Estádio de futebol visto da arquibancada', caption: 'Estádio em imagem ilustrativa. A foto não registra o jogo no Mané Garrincha.', credit: 'Unsplash',
+    lead: 'O Palmeiras venceu o Grêmio por 2 a 1 em 6 de dezembro de 2026, no estádio Mané Garrincha, em Brasília, e conquistou o pentacampeonato da Copa do Brasil. Flaco López e Jhon Arias fizeram os gols do título, diante de 67.072 torcedores, segundo a cobertura da final.',
+    sections: [
+      { heading: 'Como foi o jogo?', paragraphs: ['Flaco López marcou de pênalti, confirmado após análise do VAR. Jhon Arias fez o outro gol do Palmeiras, e Wallace descontou para o Grêmio.'] },
+      { heading: 'O que muda na temporada?', paragraphs: ['A Copa do Brasil foi o terceiro título do Palmeiras em 2026. O pentacampeonato corresponde à quinta conquista do clube na competição, não ao total de títulos do ano.'] },
+      { heading: 'O que muda para você', paragraphs: ['Para quem acompanha o Palmeiras, o próximo jogo já é por outra competição. Em janeiro, o clube tem a Supercopa Rei contra o Flamengo.'] },
+      { heading: 'O que vem agora', paragraphs: ['O Palmeiras tem estreia na Copa Intercontinental contra o Toluca em 9 de dezembro, às 14h, no horário de Brasília. A Supercopa Rei de 2027, contra o Flamengo, está prevista para 24 de janeiro.'] },
+    ],
+    sources: [
+      { name: 'Palmeiras · relato da final', url: 'https://palmeiras.com.br/noticias/palmeiras-vence-gremio-no-mane-garrincha-e-se-torna-pentacampeao-da-copa-do-brasil/' },
+      { name: 'Palmeiras · calendário da Intercontinental', url: 'https://palmeiras.com.br/jogo/' },
+      { name: 'CBF · Palmeiras e Flamengo na Supercopa Rei', url: 'https://www.cbf.com.br/futebol-brasileiro/noticias/supercopa-masculino/a/supercopa-rei-2027-esta-definida-flamengo-x-palmeiras' },
+      { name: 'ge · previsão para a Supercopa de 2027', url: 'https://ge.globo.com/google/amp/futebol/times/palmeiras/noticia/2026/12/06/palmeiras-e-flamengo-se-enfrentam-na-supercopa-do-brasil-em-2027.ghtml' },
+    ],
+    related: ['brasil-japao-selecao-feminina', 'yuri-alberto-rescisao-corinthians'],
+  },
+]
+
+export function getArticle(slug: string) {
+  return articles.find((article) => article.slug === slug)
+}
+
+export function articlePath(slug: string) {
+  return `/noticias/${slug}`
+}
+
+export function articleImage(article: Article, width = 1400) {
+  return `https://images.unsplash.com/${article.image}?auto=format&fit=crop&w=${width}&q=82`
+}
+
+export function readingMinutes(article: Article) {
+  const words = [article.lead, ...article.sections.flatMap(({ paragraphs }) => paragraphs)]
+    .join(' ').trim().split(/\s+/).length
+  return Math.max(1, Math.ceil(words / 180))
+}

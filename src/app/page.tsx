@@ -1,49 +1,24 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowRight, ArrowUpRight, Headphones, Play, Radio, TrendingUp } from 'lucide-react'
+import { articles, articlePath } from '@/lib/articles'
 
 const image = (id: string, width = 1400) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${width}&q=82`
 
-const stories = [
-  {
-    category: 'JUSTIÇA', title: 'Tríplex do Guarujá: Justiça bloqueia R$ 1,53 milhão para pagar dívida com espólio de Marisa Letícia',
-    summary: 'A Justiça de São Paulo determinou a penhora de até R$ 1.530.455,01 dos recursos do leilão do tríplex. O detalhe que muda a história: a dívida é pelo apartamento 141-A, unidade convencional comprada por Marisa Letícia em 2005, e não pelo tríplex. O bloqueio não significa que o dinheiro já foi pago nem que Lula era dono do imóvel.',
-    date: '06 DEZ, 2026', source: 'Gazeta Mercantil', sourceUrl: 'https://gazetamercantil.com/lula-triplex-guaruja-justica-bloqueio-milhao-marisa-leticia', image: 'photo-1486406146926-c627a92ad1ab', alt: 'Prédio residencial em imagem ilustrativa',
-  },
-  {
-    category: 'TECNOLOGIA', title: 'Brasil contrata 93 projetos de baterias para guardar energia solar e usar à noite',
-    summary: 'Dois leilões realizados em 2 e 4 de dezembro contrataram 2.997 MW em 93 projetos de armazenamento, com R$ 20,43 bilhões em investimentos. As baterias carregam quando há sobra de energia e devolvem à rede nos horários de pico. O início do suprimento está previsto para 1º de agosto de 2028.',
-    date: '05 DEZ, 2026', source: 'UOL', sourceUrl: 'https://economia.uol.com.br/noticias/redacao/2026/12/04/leiloes-de-baterias-contratam-quase-3-gw-e-atraem-r-2043-bilhoes.ghtm', image: 'photo-1509391366360-2e959784a276', alt: 'Painéis solares em imagem ilustrativa',
-  },
-  {
-    category: 'ESPORTE', title: 'Seleção perde para o Japão por 4 a 3',
-    summary: 'A seleção brasileira feminina perdeu para o Japão por 4 a 3 em Okayama, na madrugada de 5 de dezembro, no último compromisso de 2026. Gols do Brasil: Priscila, Gio Garbelini e Raissa Bahia. Agora é preparação para a Copa de 2027, no Brasil.',
-    date: '05 DEZ, 2026', source: 'UOL', sourceUrl: 'https://facebook.com/100085672534825/posts/pfbid0uNaYCGEEFXoA2DS8VJfVjkimhNj3ANP8EqgSqk3SUHEitrvqJS7GkaJXs2DraK9fl/', image: 'photo-1522778119026-d647f0596c20', alt: 'Jogadoras disputam uma partida de futebol em um estádio, em imagem ilustrativa',
-  },
-  {
-    category: 'DINHEIRO PÚBLICO', title: 'PEC do ajuste fiscal deve prever corte de até 30% nas emendas',
-    summary: 'Proposta em discussão mira as emendas parlamentares obrigatórias e promete preservar gastos sociais. O texto ainda depende de articulação no Congresso.',
-    date: '02 DEZ, 2026', source: 'Folha de S.Paulo', sourceUrl: 'https://www1.folha.uol.com.br/mercado/2026/12/pec-do-ajuste-fiscal-deve-prever-corte-de-emendas-e-contencao-na-previdencia-se-divida-publica-subir.shtml', image: 'photo-1529107386315-e1a2ed48a620', alt: 'Plenário parlamentar em imagem ilustrativa',
-  },
-  {
-    category: 'POLÍTICA', title: 'Governo cria Ministério da Segurança Pública sob comando de Alckmin',
-    summary: 'A Medida Provisória nº 1.405, publicada em 4 de dezembro, cria a pasta e redefine as atribuições do Ministério da Justiça.',
-    date: '04 DEZ, 2026', source: 'Casa Civil', sourceUrl: 'https://www.gov.br/casacivil/pt-br/assuntos/noticias/2026/dezembro/medida-provisoria-cria-ministerio-da-seguranca-publica-e-redefine-atribuicoes-do-ministerio-da-justica/', image: 'photo-1523995462485-3d171b5c8fa9', alt: 'Pilha de jornais impressos',
-  },
-  {
-    category: 'STF', title: 'Dosimetria: STF registra quatro votos a favor da lei',
-    summary: 'Em 4 de dezembro, o placar parcial era de 4 a 0 pela validade da lei. O julgamento virtual tem término previsto para 15 de dezembro.',
-    date: '04 DEZ, 2026', source: 'Agência Brasil', sourceUrl: 'https://agenciabrasil.ebc.com.br/justica/noticia/2026-12/moraes-vota-favor-da-lei-da-dosimetria-e-placar-esta-4-0-no-stf', image: 'photo-1589829545856-d10d557cf95f', alt: 'Estátua da Justiça com uma balança',
-  },
-  {
-    category: 'ESPORTE', title: 'Yuri Alberto pede rescisão de contrato com o Corinthians',
-    summary: 'Atacante acionou a Justiça do Trabalho por atrasos nos pagamentos. Com 11 gols, terminou 2026 como artilheiro do clube.',
-    date: '03 DEZ, 2026', source: 'ge', sourceUrl: 'https://ge.globo.com/google/amp/futebol/times/corinthians/noticia/2026/12/03/yuri-alberto-pede-rescisao-de-contrato-com-corinthians-por-atrasos-de-salarios.ghtml', image: 'photo-1522778119026-d647f0596c20', alt: 'Jogadores disputam uma partida de futebol em um estádio',
-  },
-]
-
-const featured = stories[3]
-const storyIds = ['triplex-guaruja', 'baterias-energia', 'selecao-feminina', 'ajuste-fiscal', 'seguranca-publica', 'dosimetria', 'corinthians']
+const newest = [...articles].sort((a, b) => b.date.localeCompare(a.date))
+const featured = articles.find(({ slug }) => slug === 'ajuste-fiscal-emendas')!
+const storyIds: Record<string, string> = {
+  'triplex-guaruja-penhora': 'triplex-guaruja',
+  'leiloes-baterias-energia': 'baterias-energia',
+  'brasil-japao-selecao-feminina': 'selecao-feminina',
+  'ajuste-fiscal-emendas': 'ajuste-fiscal',
+  'mp-ministerio-seguranca-publica': 'seguranca-publica',
+  'lei-dosimetria-stf': 'dosimetria',
+  'yuri-alberto-rescisao-corinthians': 'corinthians',
+}
+const cardDate = new Intl.DateTimeFormat('pt-BR', {
+  day: '2-digit', month: 'short', year: 'numeric', timeZone: 'UTC',
+})
 
 function Brand() {
   return <Link href="#inicio" className="brand" aria-label="Info Central, início"><span className="brand-name">INFO<span>CENTRAL</span></span></Link>
@@ -61,11 +36,20 @@ export default function Home() {
       <nav className="nav-bar wrap" aria-label="Navegação principal"><div className="nav-links"><a href="#seguranca-publica">Política</a><a href="#ajuste-fiscal">Dinheiro público</a><a href="#ajuste-fiscal">Congresso</a><a href="#dosimetria">STF</a><a href="#corinthians">Esporte</a></div><span className="nav-tag">JORNALISMO INDEPENDENTE <span>✳</span></span></nav>
     </header>
 
-    <section className="hero wrap" aria-labelledby="hero-title"><div className="hero-copy"><div className="hero-kicker"><span className="kicker-line" /> EM DESTAQUE</div><h1 id="hero-title">{featured.title}</h1><p className="hero-summary !text-sm">{featured.summary}</p><div className="hero-meta"><span className="meta-category">DINHEIRO PÚBLICO</span></div><Link className="primary-button" href={featured.sourceUrl}>Leia na fonte <ArrowRight size={17} /></Link></div><div className="hero-image"><Image src={image('photo-1529107386315-e1a2ed48a620', 1800)} alt={featured.alt} fill priority sizes="(max-width: 800px) 100vw, 58vw" className="cover-image" /><div className="hero-image-shade" /><div className="image-caption"><span>IMAGEM ILUSTRATIVA</span><span>UNSPLASH</span></div><div className="image-badge"><span>EM PAUTA</span><b>Decisões que<br />afetam você.</b></div></div></section>
+    <section className="hero wrap" aria-labelledby="hero-title"><div className="hero-copy"><div className="hero-kicker"><span className="kicker-line" /> EM DESTAQUE</div><h1 id="hero-title">{featured.title}</h1><p className="hero-summary !text-sm">{featured.summary}</p><div className="hero-meta"><span className="meta-category">{featured.category}</span><span>{featured.status}</span></div><Link className="primary-button" href={articlePath(featured.slug)}>Leia a matéria <ArrowRight size={17} /></Link></div><div className="hero-image"><Image src={image('photo-1529107386315-e1a2ed48a620', 1800)} alt={featured.alt} fill priority sizes="(max-width: 800px) 100vw, 58vw" className="cover-image" /><div className="hero-image-shade" /><div className="image-caption"><span>IMAGEM ILUSTRATIVA</span><span>UNSPLASH</span></div><div className="image-badge"><span>EM PAUTA</span><b>Decisões que<br />afetam você.</b></div></div></section>
 
-    <section className="ticker" aria-label="Manchetes rápidas"><div className="wrap ticker-inner"><span className="ticker-label"><TrendingUp size={14} /> EM PAUTA</span><div className="ticker-content"><span>{featured.title}</span><i>✳</i><span>STF abre julgamento sobre dosimetria</span><i>✳</i><span>Yuri Alberto pede rescisão de contrato</span></div><ArrowRight size={15} className="ticker-arrow" /></div></section>
+    <section className="ticker" aria-label="Manchetes rápidas"><div className="wrap ticker-inner"><span className="ticker-label"><TrendingUp size={14} /> EM PAUTA</span><div className="ticker-content"><span>{featured.title}</span><i>✳</i><span>{articles.find(({ slug }) => slug === 'lei-dosimetria-stf')?.title}</span><i>✳</i><span>Yuri Alberto pede rescisão de contrato</span></div><ArrowRight size={15} className="ticker-arrow" /></div></section>
 
-    <section className="latest wrap" id="ultimas"><SectionHeading eyebrow="ACOMPANHE" title="Últimas notícias" /><div className="story-grid">{stories.map((story, index) => <article className={`story-card ${index === 0 ? 'story-feature' : ''}`} id={storyIds[index]} key={story.title}><Link href={story.sourceUrl} className="story-image"><Image src={image(story.image, 900)} alt={story.alt} fill sizes="(max-width: 700px) 100vw, (max-width: 1050px) 50vw, 25vw" className="cover-image" /><span className="story-number">0{index + 1}</span></Link><div className="story-body [&_p]:!text-sm [&_time]:!text-xs [&_.source-link]:!text-xs"><div className="story-topline"><span>{story.category}</span><time>{story.date}</time></div><h3><Link href={story.sourceUrl}>{story.title}</Link></h3><p>{story.summary}</p><a className="source-link" href={story.sourceUrl} target="_blank" rel="noreferrer">Fonte: {story.source} <ArrowUpRight size={12} /></a><Link className="story-more" href={story.sourceUrl} aria-label={`Leia: ${story.title}`}><ArrowRight size={17} /></Link></div></article>)}</div></section>
+    <section className="latest wrap" id="ultimas"><SectionHeading eyebrow="ACOMPANHE" title="Últimas notícias" /><div className="story-grid">{newest.map((story, index) => <article className={`story-card ${index === 0 ? 'story-feature' : ''}`} id={storyIds[story.slug] ?? story.slug} key={story.slug}>
+      <Link className="story-card-link" href={articlePath(story.slug)} aria-labelledby={`titulo-${story.slug}`}>
+        <div className="story-image"><Image src={image(story.image, 900)} alt={story.alt} fill sizes="(max-width: 620px) 38vw, (max-width: 900px) 50vw, 25vw" className="cover-image" /><span className="story-number">{String(index + 1).padStart(2, '0')}</span></div>
+        <div className="story-body [&_p]:!text-sm [&_time]:!text-xs">
+          <div className="story-topline"><span>{story.category}</span><time dateTime={story.date}>{cardDate.format(new Date(story.date + 'T12:00:00Z')).toUpperCase()}</time></div>
+          <h3 id={`titulo-${story.slug}`}>{story.title}</h3><p>{story.summary}</p>
+          <span className="story-status">{story.status}</span><span className="story-more" aria-hidden="true"><ArrowRight size={17} /></span>
+        </div>
+      </Link>
+    </article>)}</div></section>
 
     <section className="video-section" id="videos">
       <div className="wrap">

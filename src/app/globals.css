@@ -11,3 +11,11 @@
 .source-link{display:inline-flex;align-items:center;gap:3px;margin-top:8px;font-size:8px;color:#737d89;font-weight:650;letter-spacing:.02em}.source-link:hover{color:var(--red)}
 .video-grid{justify-items:center}.video-card{width:min(100%,240px)}.video-poster{aspect-ratio:9/16;max-height:none}
 
+
+/* The whole news card is one accessible internal link. */
+.story-card-link{display:flex;flex:1;flex-direction:column;min-width:0}
+.story-card-link:hover .cover-image{transform:scale(1.04)}
+.story-card-link:hover .story-more{background:var(--red);color:white}
+.story-card-link:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.story-status{display:block;margin-top:9px;font-size:10px;font-weight:680;line-height:1.4;color:#526077}
+@media(max-width:620px){.story-card{display:flex}.story-card-link{display:grid;grid-template-columns:38% minmax(0,1fr)}}

@@ -1,0 +1,102 @@
+.main {
+  width: min(920px, calc(100% - 64px));
+  margin: 0 auto;
+  padding: 29px 0 70px;
+  overflow-wrap: anywhere;
+}
+.siteHeader { height: 76px; }
+.navHome, .back {
+  display: inline-flex; align-items: center; gap: 7px;
+  color: var(--navy); font-weight: 700; font-size: 13px; min-height: 44px;
+}
+.navHome svg, .back svg { color: #b32636; }
+.breadcrumb { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; font-size: 13px; color: #465365; margin-bottom: 29px; }
+.breadcrumb a { text-decoration: underline; text-underline-offset: 3px; }
+.articleHeader { max-width: 860px; }
+.tags { display: flex; gap: 9px; align-items: center; flex-wrap: wrap; }
+.category, .status {
+  font-weight: 800; font-size: 11px; letter-spacing: .055em;
+  padding: 7px 9px; line-height: 1.3;
+}
+.category { color: white; background: var(--navy); }
+.status { color: #862333; background: #f8e7e9; border: 1px solid #e6c9cf; }
+.articleHeader h1 {
+  font-size: clamp(31px, 5.5vw, 59px); line-height: 1.075;
+  margin: 16px 0; color: var(--navy); font-weight: 850; letter-spacing: -.046em;
+}
+.summary { color: #415166; font-size: clamp(18px, 2.4vw, 24px); line-height: 1.47; margin: 0 0 22px; max-width: 780px; }
+.details { display: flex; flex-wrap: wrap; align-items: center; gap: 7px 18px; font-size: 13px; color: #455366; line-height: 1.5; margin-bottom: 24px; }
+.byline { color: var(--navy); }
+.timeUnavailable { font-style: italic; }
+.figure { margin: 0 0 34px; }
+.heroImage { position: relative; aspect-ratio: 16 / 8.4; background: #e4e8ed; overflow: hidden; }
+.heroImage img { object-fit: cover; }
+.figure figcaption { display: flex; align-items: flex-start; justify-content: space-between; gap: 7px 20px; flex-wrap: wrap; margin-top: 8px; color: #455366; font-size: 13px; line-height: 1.45; }
+.credit { font-weight: 600; }
+.body { max-width: 720px; margin-inline: auto; font-size: 18px; line-height: 1.68; }
+.body p { margin: 0 0 15px; }
+.lead { color: var(--navy); font-size: 1.14em; font-weight: 620; }
+.articleSection { margin: 31px 0; }
+.body h2, .related h2, .podcast h2 { color: var(--navy); font-size: clamp(22px, 3.8vw, 30px); font-weight: 820; letter-spacing: -.035em; line-height: 1.2; margin: 0 0 10px; }
+.sources { border-top: 1px solid var(--line); margin-top: 32px; padding-top: 24px; }
+.sources ul { list-style: none; padding: 0; margin: 0; }
+.sources li + li { margin-top: 6px; }
+.sources a { display: inline-flex; align-items: center; gap: 7px; color: #183e67; text-decoration: underline; text-underline-offset: 3px; font-weight: 650; }
+.sources a svg { flex: none; color: #b32636; }
+.sharing { padding: 22px 0 0; margin-top: 25px; border-top: 1px solid var(--line); }
+.sharing .shareLabel { font-size: 15px; color: var(--navy); font-weight: 750; margin-bottom: 9px; }
+.shareButtons { display: flex; gap: 8px; flex-wrap: wrap; }
+.shareButtons a, .shareButtons button {
+  min-height: 44px; padding: 7px 12px; display: inline-flex; align-items: center; gap: 7px;
+  background: white; border: 1px solid #cdd4dd; color: var(--navy);
+  font-size: 13px; font-weight: 700; cursor: pointer;
+}
+.shareButtons a:hover, .shareButtons button:hover { border-color: var(--navy); background: #ebeff4; }
+.sharing .shareFeedback { min-height: 21px; font-size: 13px; margin: 4px 0 0; color: #3d526b; }
+.manualShare { width: 100%; background: white; border: 1px solid #cdd4dd; padding: 8px 12px; min-height: 44px; font-size: 14px; }
+.related { border-top: 1px solid var(--line); margin-top: 27px; padding-top: 25px; }
+.kicker { display: block; font-weight: 800; font-size: 11px; letter-spacing: .08em; color: #ae2736; margin-bottom: 7px; }
+.related ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; list-style: none; padding: 0; margin: 15px 0 0; }
+.related li { min-width: 0; }
+.related a {
+  display: flex; height: 100%; flex-direction: column; padding: 16px;
+  border: 1px solid var(--line); background: white; color: var(--navy);
+  font-size: 16px; line-height: 1.35;
+}
+.related a:hover { border-color: var(--navy); }
+.related strong { margin-bottom: 14px; }
+.related svg { margin-top: auto; color: #b32636; }
+.podcast { background: var(--navy); color: white; padding: 27px 30px; margin: 35px 0 16px; }
+.podcast .kicker { color: #ff8b94; }
+.podcast h2 { color: white; }
+.podcast p { margin: 0 0 16px; color: #e4e9f2; }
+.podcast a { display: inline-flex; align-items: center; min-height: 44px; gap: 8px; color: white; background: #ae2736; padding: 8px 13px; font-size: 13px; font-weight: 750; }
+.podcast a:hover { background: #94202d; }
+.advertising {
+  border: 1px dashed #a3adbb; color: #455366; text-align: center;
+  min-height: 86px; display: grid; place-items: center; font-size: 11px; letter-spacing: .1em; padding: 12px;
+}
+.back { margin-top: 26px; min-width: 160px; padding-inline: 12px; border: 1px solid #cdd4dd; background: white; }
+.back:hover, .navHome:hover { text-decoration: underline; }
+.footer { background: var(--navy); color: #ecf0f7; padding: 28px 0; }
+.footer :global(.brand-name) { color: white; }
+.footer :global(.brand-name) span { color: #ff8b94; }
+.footer p { font-size: 13px; margin-top: 10px; }
+.siteHeader a:focus-visible, .main :is(a, button, input):focus-visible, .footer a:focus-visible { outline: 2px solid #2266ac; outline-offset: 3px; }
+.podcast a:focus-visible, .footer a:focus-visible { outline-color: white !important; }
+.srOnly { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+
+@media (max-width: 640px) {
+  .main { width: calc(100% - 36px); padding-top: 20px; padding-bottom: 45px; }
+  .siteHeader { height: 65px; }
+  .breadcrumb { margin-bottom: 23px; }
+  .articleHeader h1 { margin: 13px 0; }
+  .summary { margin-bottom: 17px; }
+  .details { column-gap: 13px; margin-bottom: 19px; }
+  .heroImage { aspect-ratio: 3 / 2; }
+  .figure { margin-bottom: 25px; }
+  .body { font-size: 17px; }
+  .related ul { grid-template-columns: 1fr; gap: 8px; }
+  .related a { padding: 13px; }
+  .podcast { padding: 21px; }
+}

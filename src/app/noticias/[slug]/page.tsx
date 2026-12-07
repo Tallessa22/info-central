@@ -1,0 +1,183 @@
+import type { Metadata } from 'next'
+import Image from 'next/image'
+import Link from 'next/link'
+import { notFound } from 'next/navigation'
+import { ArrowLeft, ArrowRight, ArrowUpRight, Headphones } from 'lucide-react'
+import { articles, getArticle, articlePath, articleImage, readingMinutes, SITE_URL, SPOTIFY_URL } from '@/lib/articles'
+import ShareLinks from './ShareLinks'
+import styles from './article.module.css'
+
+type ArticlePageProps = { params: { slug: string } }
+
+const dateFormatter = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'long', timeZone: 'UTC' })
+const formatDate = (date: string) => dateFormatter.format(new Date(date + 'T12:00:00Z'))
+const publicationTimestamp = (date: string, time?: string) => time ? date + 'T' + time + ':00-03:00' : date
+
+export const dynamicParams = false
+
+export function generateStaticParams() {
+  return articles.map(({ slug }) => ({ slug }))
+}
+
+export function generateMetadata({ params }: ArticlePageProps): Metadata {
+  const item = getArticle(params.slug)
+  if (!item) notFound()
+  const url = new URL(articlePath(item.slug), SITE_URL).href
+  const image = articleImage(item, 1400)
+  return {
+    title: item.title,
+    description: item.summary,
+    alternates: { canonical: url },
+    openGraph: {
+      type: 'article',
+      url,
+      title: item.title,
+      description: item.summary,
+      siteName: 'Info Central',
+      locale: 'pt_BR',
+      publishedTime: publicationTimestamp(item.date, item.time),
+      ...(item.updated ? { modifiedTime: item.updated } : {}),
+      authors: ['Info Central'],
+      section: item.category,
+      images: [{ url: image, alt: item.alt }],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: item.title,
+      description: item.summary,
+      images: [{ url: image, alt: item.alt }],
+    },
+  }
+}
+
+export default function ArticlePage({ params }: ArticlePageProps) {
+  const item = getArticle(params.slug)
+  if (!item) notFound()
+  const url = new URL(articlePath(item.slug), SITE_URL).href
+  const related = item.related
+    .filter((slug) => slug !== item.slug)
+    .map(getArticle)
+    .filter((story): story is NonNullable<typeof story> => story !== undefined)
+
+  const structuredData = {
+    '@context': 'https://schema.org',
+    '@type': 'NewsArticle',
+    headline: item.title,
+    description: item.summary,
+    articleSection: item.category,
+    mainEntityOfPage: { '@type': 'WebPage', '@id': url },
+    image: [articleImage(item, 1400)],
+    author: { '@type': 'Organization', name: 'Info Central', url: SITE_URL },
+    publisher: { '@type': 'Organization', name: 'Info Central', url: SITE_URL },
+    datePublished: publicationTimestamp(item.date, item.time),
+    ...(item.updated ? { dateModified: item.updated } : {}),
+    inLanguage: 'pt-BR',
+  }
+
+  return (
+    <>
+      <div className="topline"><div className="wrap topline-inner"><span><span className="live-dot" /> Informação em movimento</span></div></div>
+      <header className="site-header">
+        <div className={`wrap header-main ${styles.siteHeader}`}>
+          <Link className="brand" href="/" aria-label="Info Central, início"><span className="brand-name">INFO<span>CENTRAL</span></span></Link>
+          <Link className={styles.navHome} href="/">Início <ArrowRight size={13} aria-hidden="true" /></Link>
+        </div>
+      </header>
+      <main className={styles.main}>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, '\\u003c') }} />
+        <nav className={styles.breadcrumb} aria-label="Localização">
+          <Link href="/">Início</Link><span aria-hidden="true">/</span>
+          <Link href="/#ultimas">Notícias</Link><span aria-hidden="true">/</span>
+          <span aria-current="page">{item.category}</span>
+        </nav>
+
+        <article aria-labelledby="materia-titulo">
+          <header className={styles.articleHeader}>
+            <div className={styles.tags}>
+              <span className={styles.category}>{item.category}</span>
+              <span className={styles.status}>{item.status}</span>
+            </div>
+            <h1 id="materia-titulo">{item.title}</h1>
+            <p className={styles.summary}>{item.summary}</p>
+            <div className={styles.details}>
+              <span className={styles.byline}>Por <strong>Info Central</strong></span>
+              <span>
+                Publicado em <time dateTime={publicationTimestamp(item.date, item.time)}>{formatDate(item.date)}{item.time ? ' às ' + item.time + ' (Brasília)' : ''}</time>
+                {!item.time && <span className={styles.timeUnavailable}> · horário não informado</span>}
+              </span>
+              {item.updated && <span>Atualizado em <time dateTime={item.updated}>{formatDate(item.updated)}</time></span>}
+              <span>{readingMinutes(item)} min de leitura</span>
+            </div>
+          </header>
+
+          <figure className={styles.figure}>
+            <div className={styles.heroImage}>
+              <Image src={articleImage(item, 1500)} alt={item.alt} fill priority sizes="(max-width: 640px) calc(100vw - 36px), (max-width: 970px) calc(100vw - 64px), 920px" />
+            </div>
+            <figcaption>
+              <span><strong>Imagem ilustrativa.</strong> {item.caption}</span>
+              <span className={styles.credit}>Crédito: {item.credit}</span>
+            </figcaption>
+          </figure>
+
+          <div className={styles.body}>
+            <p className={styles.lead}>{item.lead}</p>
+            {item.sections.map(({ heading, paragraphs }) => (
+              <section className={styles.articleSection} key={heading}>
+                <h2>{heading}</h2>
+                {paragraphs.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
+              </section>
+            ))}
+            <section className={styles.sources} aria-labelledby="fontes">
+              <h2 id="fontes">Fontes</h2>
+              <ul>
+                {item.sources.map((source) => (
+                  <li key={source.url}>
+                    <a href={source.url} target="_blank" rel="noopener noreferrer">
+                      {source.name} <ArrowUpRight size={15} aria-hidden="true" /><span className={styles.srOnly}> (nova aba)</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+            <ShareLinks title={item.title} url={url} />
+          </div>
+        </article>
+
+        {related.length > 0 && (
+          <section className={styles.related} aria-labelledby="leia-tambem">
+            <span className={styles.kicker}>CONTINUE LENDO</span>
+            <h2 id="leia-tambem">Leia também</h2>
+            <ul>
+              {related.map((story) => (
+                <li key={story.slug}>
+                  <Link href={articlePath(story.slug)}>
+                    <span className={styles.kicker}>{story.category}</span>
+                    <strong>{story.title}</strong>
+                    <ArrowRight size={17} aria-hidden="true" />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        <aside className={styles.podcast} aria-labelledby="podcast-artigo">
+          <span className={styles.kicker}>PODCAST</span>
+          <h2 id="podcast-artigo">Mundo Digital Lucrativo</h2>
+          <p>Conversas sobre negócios digitais, criação e renda na internet.</p>
+          <a href={SPOTIFY_URL} target="_blank" rel="noopener noreferrer"><Headphones size={16} aria-hidden="true" /> Ouvir no Spotify <ArrowUpRight size={14} aria-hidden="true" /><span className={styles.srOnly}> (nova aba)</span></a>
+        </aside>
+        <aside className={styles.advertising} aria-label="Espaço reservado para anúncios">ESPAÇO RESERVADO PARA ANÚNCIOS</aside>
+        <Link className={styles.back} href="/"><ArrowLeft size={16} aria-hidden="true" /> Voltar para a home</Link>
+      </main>
+
+      <footer className={styles.footer}>
+        <div className="wrap">
+          <Link className="brand" href="/" aria-label="Info Central, início"><span className="brand-name">INFO<span>CENTRAL</span></span></Link>
+          <p>Informação que importa. Do Brasil para você.</p>
+        </div>
+      </footer>
+    </>
+  )
+}
