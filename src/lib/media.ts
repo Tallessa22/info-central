@@ -1,0 +1,3 @@
+export const FACEBOOK_PAGE = 'https://www.facebook.com/GIOVANAFA22'
+export const FACEBOOK_PAGE_ID = '100621512802308'
+export const IMAGE_PLACEHOLDER = 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIxOCI+PHBhdGggZmlsbD0iIzBiMWUzYSIgZD0iTTAgMGgzMnYxOEgweiIvPjxwYXRoIGZpbGw9IiNlNjM5NDYiIGQ9Ik04IDEyaDE2djFIOHoiLz48L3N2Zz4='

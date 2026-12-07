@@ -1,0 +1,32 @@
+import type { Metadata } from 'next'
+import Link from 'next/link'
+import PortalPage, { REDACAO_EMAIL } from '@/app/_components/PortalPage'
+import styles from '@/app/_components/portal.module.css'
+
+export const metadata: Metadata = {
+  title: 'Privacidade', description: 'Saiba como o Info Central trata informações de leitores e de inscritos na newsletter.',
+  alternates: { canonical: '/privacidade' },
+}
+
+export default function PrivacyPage() {
+  return (
+    <PortalPage title="Privacidade" eyebrow="INFO CENTRAL" summary="O que usamos quando você navega, fala com a redação ou se inscreve para receber notícias.">
+      <div className={styles.body}>
+        <section>
+          <h2>Navegação e serviços externos</h2>
+          <p>Você pode ler as notícias sem criar uma conta. O provedor que hospeda o portal pode processar dados técnicos de acesso e registros necessários para operação e segurança. A busca funciona com os termos enviados no endereço da página.</p>
+          <p>Ao abrir um link de fonte, de vídeo, de compartilhamento ou do podcast, você vai para outro serviço, que aplica suas próprias regras de privacidade.</p>
+        </section>
+        <section>
+          <h2>Cadastro para receber notícias</h2>
+          <p>O formulário prepara a solicitação no seu aplicativo de e-mail e não transmite seus dados automaticamente. Se você enviar o pedido, a redação usa o endereço de e-mail e o registro da inscrição para administrar a lista e enviar os conteúdos solicitados. A inscrição é opcional e não é necessária para ler o portal.</p>
+          <p>Se quiser parar de receber os envios ou pedir a retirada do e-mail da lista, escreva para <a href={'mailto:' + REDACAO_EMAIL + '?subject=Cancelar%20newsletter'}>{REDACAO_EMAIL}</a> a partir do endereço que cadastrou.</p>
+        </section>
+        <section>
+          <h2>Fale com a redação</h2>
+          <p>Usamos as informações que você envia por e-mail para tratar do seu pedido. Evite mandar senhas, dados financeiros ou outros documentos pessoais sem necessidade. Para pedir informações sobre os seus dados, atualização ou exclusão, use o <Link href="/quem-somos">contato da redação</Link>.</p>
+        </section>
+      </div>
+    </PortalPage>
+  )
+}

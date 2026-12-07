@@ -4,6 +4,8 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { ArrowLeft, ArrowRight, ArrowUpRight, Headphones } from 'lucide-react'
 import { articles, getArticle, articlePath, articleImage, readingMinutes, SITE_URL, SPOTIFY_URL } from '@/lib/articles'
+import { EDITORIAL_LINKS } from '@/app/_components/PortalPage'
+import { IMAGE_PLACEHOLDER } from '@/lib/media'
 import ShareLinks from './ShareLinks'
 import styles from './article.module.css'
 
@@ -23,7 +25,7 @@ export function generateMetadata({ params }: ArticlePageProps): Metadata {
   const item = getArticle(params.slug)
   if (!item) notFound()
   const url = new URL(articlePath(item.slug), SITE_URL).href
-  const image = articleImage(item, 1400)
+  const image = new URL(articleImage(item, 1400), SITE_URL).href
   return {
     title: item.title,
     description: item.summary,
@@ -66,7 +68,7 @@ export default function ArticlePage({ params }: ArticlePageProps) {
     description: item.summary,
     articleSection: item.category,
     mainEntityOfPage: { '@type': 'WebPage', '@id': url },
-    image: [articleImage(item, 1400)],
+    image: [new URL(articleImage(item, 1400), SITE_URL).href],
     author: { '@type': 'Organization', name: 'Info Central', url: SITE_URL },
     publisher: { '@type': 'Organization', name: 'Info Central', url: SITE_URL },
     datePublished: publicationTimestamp(item.date, item.time),
@@ -76,7 +78,6 @@ export default function ArticlePage({ params }: ArticlePageProps) {
 
   return (
     <>
-      <div className="topline"><div className="wrap topline-inner"><span><span className="live-dot" /> Informação em movimento</span></div></div>
       <header className="site-header">
         <div className={`wrap header-main ${styles.siteHeader}`}>
           <Link className="brand" href="/" aria-label="Info Central, início"><span className="brand-name">INFO<span>CENTRAL</span></span></Link>
@@ -103,25 +104,29 @@ export default function ArticlePage({ params }: ArticlePageProps) {
               <span className={styles.byline}>Por <strong>Info Central</strong></span>
               <span>
                 Publicado em <time dateTime={publicationTimestamp(item.date, item.time)}>{formatDate(item.date)}{item.time ? ' às ' + item.time + ' (Brasília)' : ''}</time>
-                {!item.time && <span className={styles.timeUnavailable}> · horário não informado</span>}
               </span>
-              {item.updated && <span>Atualizado em <time dateTime={item.updated}>{formatDate(item.updated)}</time></span>}
+              
               <span>{readingMinutes(item)} min de leitura</span>
             </div>
+            {item.updated && item.correction && <p className="article-update"><strong>Atualizado em <time dateTime={item.updated}>{formatDate(item.updated).replace(' de ' + item.updated.slice(0, 4), '')}</time>:</strong> {item.correction.charAt(0).toLowerCase() + item.correction.slice(1)}</p>}
           </header>
 
           <figure className={styles.figure}>
             <div className={styles.heroImage}>
-              <Image src={articleImage(item, 1500)} alt={item.alt} fill priority sizes="(max-width: 640px) calc(100vw - 36px), (max-width: 970px) calc(100vw - 64px), 920px" />
+              <Image src={articleImage(item, 1500)} alt={item.alt} fill priority placeholder="blur" blurDataURL={IMAGE_PLACEHOLDER} sizes="(max-width: 640px) calc(100vw - 36px), (max-width: 970px) calc(100vw - 64px), 920px" />
             </div>
             <figcaption>
               <span><strong>Imagem ilustrativa.</strong> {item.caption}</span>
-              <span className={styles.credit}>Crédito: {item.credit}</span>
+              <span className={styles.credit}>Crédito: {item.creditUrl ? <a href={item.creditUrl} target="_blank" rel="noopener noreferrer">{item.credit}</a> : item.credit}{item.licenseUrl && <> · <a href={item.licenseUrl} target="_blank" rel="noopener noreferrer">{item.license}</a> · redimensionada</>}</span>
             </figcaption>
           </figure>
 
           <div className={styles.body}>
             <p className={styles.lead}>{item.lead}</p>
+            {item.keyPoints && <section aria-labelledby="em-resumo" className="article-update">
+              <h2 id="em-resumo">Em resumo</h2>
+              <ul>{item.keyPoints.map((point) => <li key={point}>{point}</li>)}</ul>
+            </section>}
             {item.sections.map(({ heading, paragraphs }) => (
               <section className={styles.articleSection} key={heading}>
                 <h2>{heading}</h2>
@@ -168,14 +173,13 @@ export default function ArticlePage({ params }: ArticlePageProps) {
           <p>Conversas sobre negócios digitais, criação e renda na internet.</p>
           <a href={SPOTIFY_URL} target="_blank" rel="noopener noreferrer"><Headphones size={16} aria-hidden="true" /> Ouvir no Spotify <ArrowUpRight size={14} aria-hidden="true" /><span className={styles.srOnly}> (nova aba)</span></a>
         </aside>
-        <aside className={styles.advertising} aria-label="Espaço reservado para anúncios">ESPAÇO RESERVADO PARA ANÚNCIOS</aside>
         <Link className={styles.back} href="/"><ArrowLeft size={16} aria-hidden="true" /> Voltar para a home</Link>
       </main>
 
       <footer className={styles.footer}>
         <div className="wrap">
           <Link className="brand" href="/" aria-label="Info Central, início"><span className="brand-name">INFO<span>CENTRAL</span></span></Link>
-          <p>Informação que importa. Do Brasil para você.</p>
+          <nav className="editorial-footer" aria-label="Institucional">{EDITORIAL_LINKS.map((link) => <Link href={link.href} key={link.href}>{link.label}</Link>)}<Link href="/contato">Contato da redação</Link></nav>
         </div>
       </footer>
     </>

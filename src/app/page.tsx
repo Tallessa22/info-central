@@ -1,11 +1,12 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import { ArrowRight, ArrowUpRight, Headphones, Play, Radio, TrendingUp } from 'lucide-react'
-import { articles, articlePath } from '@/lib/articles'
+import { ArrowRight, ArrowUpRight, Headphones, Radio } from 'lucide-react'
+import { articles, articlePath, articleImage } from '@/lib/articles'
+import { CATEGORIES, categoryPath, newestFirst } from '@/lib/categories'
+import { EDITORIAL_LINKS, SearchForm, REDACAO_EMAIL } from '@/app/_components/PortalPage'
+import { FACEBOOK_PAGE, IMAGE_PLACEHOLDER } from '@/lib/media'
 
-const image = (id: string, width = 1400) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${width}&q=82`
-
-const newest = [...articles].sort((a, b) => b.date.localeCompare(a.date))
+const newest = newestFirst(Array.from(new Map(articles.map((item) => [item.slug, item])).values()))
 const featured = articles.find(({ slug }) => slug === 'ajuste-fiscal-emendas')!
 const storyIds: Record<string, string> = {
   'triplex-guaruja-penhora': 'triplex-guaruja',
@@ -30,19 +31,19 @@ function SectionHeading({ eyebrow, title, href, linkLabel = 'Ver todas' }: { eye
 
 export default function Home() {
   return <main id="inicio">
-    <div className="topline"><div className="wrap topline-inner"><span><span className="live-dot" /> Informação em movimento</span><a href="mailto:talles18araujo@gmail.com">Fale com a redação <ArrowUpRight size={13} /></a></div></div>
+    <div className="topline"><div className="wrap topline-inner"><span><span className="live-dot" /> Redação Info Central</span><Link href="/contato">Fale com a redação <ArrowUpRight size={13} /></Link></div></div>
 
     <header className="site-header"><div className="wrap header-main"><Brand /><div className="header-right"><span className="header-note">Notícia com contexto.<br /><b>Sem ruído.</b></span><a href="https://open.spotify.com/show/6b0Z3EH6ovpnc1wL0Ya0ta" target="_blank" rel="noreferrer" className="listen-button"><Headphones size={16} /> Ouvir o podcast <ArrowUpRight size={14} /></a></div></div>
-      <nav className="nav-bar wrap" aria-label="Navegação principal"><div className="nav-links"><a href="#seguranca-publica">Política</a><a href="#ajuste-fiscal">Dinheiro público</a><a href="#ajuste-fiscal">Congresso</a><a href="#dosimetria">STF</a><a href="#corinthians">Esporte</a></div><span className="nav-tag">JORNALISMO INDEPENDENTE <span>✳</span></span></nav>
+      <nav className="nav-bar wrap" aria-label="Navegação principal"><div className="nav-links">{CATEGORIES.map(({ slug, label }) => <Link key={slug} href={categoryPath(slug)}>{label}</Link>)}<Link href="/arquivo">Arquivo</Link></div><span className="nav-tag">JORNALISMO INDEPENDENTE <span>✳</span></span></nav>
     </header>
 
-    <section className="hero wrap" aria-labelledby="hero-title"><div className="hero-copy"><div className="hero-kicker"><span className="kicker-line" /> EM DESTAQUE</div><h1 id="hero-title">{featured.title}</h1><p className="hero-summary !text-sm">{featured.summary}</p><div className="hero-meta"><span className="meta-category">{featured.category}</span><span>{featured.status}</span></div><Link className="primary-button" href={articlePath(featured.slug)}>Leia a matéria <ArrowRight size={17} /></Link></div><div className="hero-image"><Image src={image('photo-1529107386315-e1a2ed48a620', 1800)} alt={featured.alt} fill priority sizes="(max-width: 800px) 100vw, 58vw" className="cover-image" /><div className="hero-image-shade" /><div className="image-caption"><span>IMAGEM ILUSTRATIVA</span><span>UNSPLASH</span></div><div className="image-badge"><span>EM PAUTA</span><b>Decisões que<br />afetam você.</b></div></div></section>
+    <section className="hero wrap" aria-labelledby="hero-title"><div className="hero-copy"><div className="hero-kicker"><span className="kicker-line" /> EM DESTAQUE</div><h1 id="hero-title">{featured.title}</h1><p className="hero-summary !text-sm">{featured.summary}</p><div className="hero-meta"><span className="meta-category">{featured.category}</span><span>{featured.status}</span></div><Link className="primary-button" href={articlePath(featured.slug)}>Leia a matéria <ArrowRight size={17} /></Link></div><div className="hero-image"><Image src={articleImage(featured, 1450)} alt={featured.alt} fill priority placeholder="blur" blurDataURL={IMAGE_PLACEHOLDER} sizes="(max-width: 800px) 100vw, 58vw" className="cover-image" /><div className="hero-image-shade" /><div className="image-caption"><span>IMAGEM ILUSTRATIVA</span><span>{featured.credit}</span></div></div></section>
 
-    <section className="ticker" aria-label="Manchetes rápidas"><div className="wrap ticker-inner"><span className="ticker-label"><TrendingUp size={14} /> EM PAUTA</span><div className="ticker-content"><span>{featured.title}</span><i>✳</i><span>{articles.find(({ slug }) => slug === 'lei-dosimetria-stf')?.title}</span><i>✳</i><span>Yuri Alberto pede rescisão de contrato</span></div><ArrowRight size={15} className="ticker-arrow" /></div></section>
+    <div className="wrap search-home"><SearchForm /></div>
 
-    <section className="latest wrap" id="ultimas"><SectionHeading eyebrow="ACOMPANHE" title="Últimas notícias" /><div className="story-grid">{newest.map((story, index) => <article className={`story-card ${index === 0 ? 'story-feature' : ''}`} id={storyIds[story.slug] ?? story.slug} key={story.slug}>
+    <section className="latest wrap" id="ultimas"><SectionHeading eyebrow="ACOMPANHE" title="Últimas notícias" href="/arquivo" linkLabel="Ver arquivo" /><div className="story-grid">{newest.map((story, index) => <article className={`story-card ${index === 0 ? 'story-feature' : ''}`} id={storyIds[story.slug] ?? story.slug} key={story.slug}>
       <Link className="story-card-link" href={articlePath(story.slug)} aria-labelledby={`titulo-${story.slug}`}>
-        <div className="story-image"><Image src={image(story.image, 900)} alt={story.alt} fill sizes="(max-width: 620px) 38vw, (max-width: 900px) 50vw, 25vw" className="cover-image" /><span className="story-number">{String(index + 1).padStart(2, '0')}</span></div>
+        <div className="story-image"><Image src={articleImage(story, 900)} alt={story.alt} fill placeholder="blur" blurDataURL={IMAGE_PLACEHOLDER} sizes="(max-width: 620px) 38vw, (max-width: 900px) 50vw, 25vw" className="cover-image" /><span className="story-number">{String(index + 1).padStart(2, '0')}</span></div>
         <div className="story-body [&_p]:!text-sm [&_time]:!text-xs">
           <div className="story-topline"><span>{story.category}</span><time dateTime={story.date}>{cardDate.format(new Date(story.date + 'T12:00:00Z')).toUpperCase()}</time></div>
           <h3 id={`titulo-${story.slug}`}>{story.title}</h3><p>{story.summary}</p>
@@ -53,43 +54,30 @@ export default function Home() {
 
     <section className="video-section" id="videos">
       <div className="wrap">
-        <SectionHeading eyebrow="INFO CENTRAL" title="Vídeos" href="https://www.instagram.com/centralnewssp" linkLabel="Ver canal" />
-        <article className="video-card">
-          <a
-            href="https://facebook.com/reel/1138033099015429/"
-            target="_blank"
-            rel="noreferrer"
-            className="block rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
-          >
-            <div className="video-poster">
-              <Image
-                src={image(featured.image, 700)}
-                alt=""
-                fill
-                sizes="240px"
-                className="cover-image"
-              />
-              <div className="video-vignette" />
-              <span className="video-label">CAPA ILUSTRATIVA</span>
-              <span className="play-button" aria-hidden="true"><Play size={19} fill="currentColor" /></span>
-              <span className="video-duration" aria-label="Duração de 40 segundos">0:40</span>
-            </div>
-            <div className="video-copy">
-              <h3>Ajuste fiscal: entenda a proposta</h3>
-              <span className="mt-2 inline-block !text-xs !text-white">Assistir no Facebook <ArrowUpRight size={13} className="inline" aria-hidden="true" /></span>
-            </div>
-          </a>
-        </article>
+        <SectionHeading eyebrow="INFO CENTRAL" title="Vídeos" />
+        <div className="audit-video-grid">
+          <article className="video-card">
+            <video controls playsInline preload="none" poster="/media/baterias-poster.webp" aria-label="Reportagem sobre os leilões de baterias">
+              <source src="/media/baterias-video.mp4" type="video/mp4" />
+              Seu navegador não oferece suporte a este player.
+            </video>
+            <div className="video-copy"><h3>Leilões de baterias: o que muda na rede de energia</h3><Link className="text-link" href="/noticias/leiloes-baterias-energia">Leia a matéria <ArrowRight size={14} /></Link></div>
+          </article>
+        </div>
+        <div className="audit-video-links">
+          <a href={FACEBOOK_PAGE} target="_blank" rel="noopener noreferrer">Acompanhe no Facebook <ArrowUpRight size={14} /></a>
+        </div>
       </div>
     </section>
 
     <section className="podcast-section wrap" id="podcast"><div className="podcast-card"><div className="podcast-art"><div className="soundwave"><span /><span /><span /><span /><span /><span /><span /><span /><span /><span /><span /><span /><span /><span /></div><span className="podcast-art-label">INFO CENTRAL APRESENTA</span><b>MUNDO<br /><em>DIGITAL</em><br />LUCRATIVO<span className="period">.</span></b><span className="podcast-art-small">IDEIAS PARA O PRÓXIMO CAPÍTULO</span></div><div className="podcast-copy"><span className="eyebrow">PODCAST · MUNDO DIGITAL LUCRATIVO</span><h2>Boas ideias<br />merecem ser ouvidas.</h2><p>Conversas sobre negócios digitais, criação e as possibilidades de um mundo em constante transformação.</p><div className="podcast-actions"><a href="https://open.spotify.com/show/6b0Z3EH6ovpnc1wL0Ya0ta" target="_blank" rel="noreferrer" className="spotify-button"><Radio size={17} /> Ouvir no Spotify <ArrowUpRight size={14} /></a><a className="podcast-site-link" href="https://mundo-digital-lucrativo.vercel.app" target="_blank" rel="noreferrer">Conheça o projeto <ArrowRight size={15} /></a></div></div><span className="podcast-serial">IC / PODCAST — 001</span></div></section>
 
-    <section className="sponsor-wrap wrap" aria-label="Espaço para patrocínio"><div className="sponsor-slot"><span className="sponsor-label">ESPAÇO RESERVADO</span><span className="sponsor-placeholder">Sua marca em boa companhia.</span><a className="sponsor-contact" href="mailto:talles18araujo@gmail.com">ANUNCIE COM A GENTE <ArrowUpRight size={13} /></a></div></section>
+    <section className="wrap mb-12" aria-label="Newsletter"><div className="sponsor-slot"><strong>Receba notícias da Info Central</strong><Link className="text-link" href="/newsletter">Pedir inscrição na newsletter <ArrowRight size={16} /></Link></div></section>
+    <section className="sponsor-wrap wrap" aria-label="Espaço para patrocínio"><div className="sponsor-slot"><span className="sponsor-label">ESPAÇO RESERVADO</span><span className="sponsor-placeholder">Sua marca em boa companhia.</span><Link className="sponsor-contact" href="/contato?assunto=anuncio">ANUNCIE COM A GENTE <ArrowUpRight size={13} /></Link></div></section>
 
-    <section className="about-section" id="sobre"><div className="wrap about-grid"><div className="about-intro"><span className="eyebrow">QUEM SOMOS</span><h2>Informação boa<br />muda a conversa<span>.</span></h2></div><div className="about-copy"><p>Informação confiável, impactante e atualizada. Notícias e conteúdos relevantes de forma clara e objetiva.</p><div className="about-bottom"><a className="facebook-link" href="https://www.facebook.com/GIOVANAFA22" target="_blank" rel="noreferrer">Acompanhe no Facebook <ArrowUpRight size={15} /></a></div></div></div></section>
+    <section className="about-section" id="sobre"><div className="wrap about-grid"><div className="about-intro"><span className="eyebrow">QUEM SOMOS</span><h2>Informação boa<br />muda a conversa<span>.</span></h2></div><div className="about-copy"><p>Informação confiável, impactante e atualizada. Notícias e conteúdos relevantes de forma clara e objetiva.</p><div className="about-bottom"><Link className="text-link" href="/quem-somos">Conheça a redação <ArrowRight size={15} /></Link><a className="facebook-link" href={FACEBOOK_PAGE} target="_blank" rel="noreferrer">Acompanhe no Facebook <ArrowUpRight size={15} /></a></div></div></div></section>
 
-    <footer className="site-footer"><div className="wrap"><div className="footer-main"><div className="footer-brand"><Brand /><p>Informação que importa.<br />Do Brasil para você.</p></div><div className="footer-col"><span>EXPLORE</span><a href="#ultimas">Últimas notícias</a><a href="#videos">Vídeos</a><a href="#podcast">Podcast</a></div><div className="footer-col"><span>ENCONTRE A GENTE</span><a href="https://www.facebook.com/GIOVANAFA22" target="_blank" rel="noreferrer"><span>Facebook</span><ArrowUpRight size={13} /></a><a href="https://open.spotify.com/show/6b0Z3EH6ovpnc1wL0Ya0ta" target="_blank" rel="noreferrer"><span>Spotify</span><ArrowUpRight size={13} /></a></div><div className="footer-contact"><span>CONTATO COMERCIAL</span><a href="mailto:talles18araujo@gmail.com">talles18araujo@gmail.com <ArrowUpRight size={15} /></a><span className="contact-note">Parcerias e publicidade</span></div></div><div className="footer-bottom"><span>© 2026 INFO CENTRAL. TODOS OS DIREITOS RESERVADOS.</span><span>JORNALISMO FEITO COM CLAREZA <span className="footer-star">✳</span></span><a href="#inicio">VOLTAR AO TOPO ↑</a></div></div></footer>
+    <footer className="site-footer"><div className="wrap"><div className="footer-main"><div className="footer-brand"><Brand /><p>Informação que importa.<br />Do Brasil para você.</p></div><div className="footer-col"><span>EXPLORE</span><a href="#ultimas">Últimas notícias</a><a href="#videos">Vídeos</a><a href="#podcast">Podcast</a></div><div className="footer-col"><span>ENCONTRE A GENTE</span><a href={FACEBOOK_PAGE} target="_blank" rel="noreferrer"><span>Acompanhe no Facebook</span><ArrowUpRight size={13} /></a><a href="https://open.spotify.com/show/6b0Z3EH6ovpnc1wL0Ya0ta" target="_blank" rel="noreferrer"><span>Spotify</span><ArrowUpRight size={13} /></a></div><div className="footer-contact"><span>CONTATO COMERCIAL</span><Link href="/contato">Fale com a redação <ArrowRight size={15} /></Link><a href={`mailto:${REDACAO_EMAIL}`}>{REDACAO_EMAIL}</a><span className="contact-note">Parcerias e publicidade</span></div></div><nav className="editorial-footer" aria-label="Institucional">{EDITORIAL_LINKS.map(({ href, label }) => <Link key={href} href={href}>{label}</Link>)}<Link href="/arquivo">Arquivo</Link><Link href="/contato">Contato da redação</Link></nav><div className="footer-bottom"><span>© 2026 INFO CENTRAL. TODOS OS DIREITOS RESERVADOS.</span><span>JORNALISMO FEITO COM CLAREZA <span className="footer-star">✳</span></span><a href="#inicio">VOLTAR AO TOPO ↑</a></div></div></footer>
   </main>
 }
 
