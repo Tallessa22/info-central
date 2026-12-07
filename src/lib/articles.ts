@@ -4,8 +4,9 @@ export type Article = {
   title: string
   summary: string
   date: string
-  time?: string
-  updated?: string
+  /** ISO 8601 with offset. Only use null when a legacy publication time cannot be recovered. */
+  publishedAt: string | null
+  updatedAt?: string
   correction?: string
   creditUrl?: string
   license?: string
@@ -26,19 +27,13 @@ export const SITE_URL = 'https://info-central.vercel.app'
 export const SPOTIFY_URL = 'https://open.spotify.com/show/6b0Z3EH6ovpnc1wL0Ya0ta'
 
 const housing = '/media/edificio.webp'
-const parliament = '/media/congresso.webp'
 const court = '/media/justica.webp'
-const congressPhoto = {
-  image: parliament, alt: 'Palácio do Congresso Nacional em Brasília',
-  caption: 'Palácio do Congresso Nacional (Palácio Nereu Ramos), em Brasília, em foto de arquivo.',
-  credit: 'Roque de Sá/Agência Senado', creditUrl: 'https://commons.wikimedia.org/wiki/File:Imagens_de_Bras%C3%ADlia_-_Congresso_Nacional_(50060213016).jpg',
-  license: 'CC BY 2.0', licenseUrl: 'https://creativecommons.org/licenses/by/2.0/',
-}
+const cc2 = 'https://creativecommons.org/licenses/by/2.0/'
 
 export const articles: Article[] = [
   {
-    slug: 'triplex-guaruja-penhora', category: 'JUSTIÇA', date: '2026-12-06',
-    updated: '2026-12-07', correction: 'Acrescentamos a consulta pública ao processo e reportagens que cobriram a decisão. A íntegra da ordem não está no andamento público.',
+    slug: 'triplex-guaruja-penhora', category: 'JUSTIÇA', date: '2026-12-06', publishedAt: '2026-12-07T08:03:17-03:00',
+    updatedAt: '2026-12-07T09:06:19-03:00', correction: 'Acrescentamos a consulta pública ao processo e reportagens que cobriram a decisão. A íntegra da ordem não está no andamento público.',
     title: 'Justiça penhora até R$ 1,53 milhão do leilão do tríplex do Guarujá',
     summary: 'O dinheiro vem do leilão do tríplex, mas a dívida da antiga OAS com o espólio de Marisa Letícia é de outro apartamento.',
     status: 'Penhora determinada; pagamento não confirmado',
@@ -59,12 +54,12 @@ export const articles: Article[] = [
     related: ['lei-dosimetria-stf', 'ajuste-fiscal-emendas'],
   },
   {
-    slug: 'leiloes-baterias-energia', category: 'TECNOLOGIA', date: '2026-12-05',
+    slug: 'leiloes-baterias-energia', category: 'TECNOLOGIA', date: '2026-12-05', publishedAt: '2026-12-07T08:03:17-03:00',
     title: 'Leilões de baterias contratam 93 projetos de armazenamento de energia',
     summary: 'Projetos somam 2.997 MW; o suprimento está previsto para agosto de 2028, com habilitação ainda pendente.',
     status: 'Resultado provisório',
     image: '/media/baterias.webp', alt: 'Baterias de armazenamento instaladas em contêiner', caption: 'Sistema de armazenamento em contêiner; a foto não mostra um dos projetos leiloados.', credit: 'Tomás Freres', creditUrl: 'https://commons.wikimedia.org/wiki/File:Tesvolt_Batteriespeicher_in_Container.jpg', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
-    updated: '2026-12-07', correction: 'Trocamos a foto de painéis solares por uma imagem de um sistema de armazenamento em baterias.',
+    updatedAt: '2026-12-07T09:06:19-03:00', correction: 'Trocamos a foto de painéis solares por uma imagem de um sistema de armazenamento em baterias.',
     lead: 'O Brasil selecionou 93 projetos de armazenamento de energia em leilões realizados em 2 e 4 de dezembro de 2026. Segundo o Ministério de Minas e Energia (MME), eles somam 2.997 megawatts (MW) de potência e R$ 20,43 bilhões em investimentos. O resultado ainda é provisório porque falta concluir a habilitação.',
     sections: [
       { heading: 'Como funciona?', paragraphs: ['As baterias armazenam energia para devolver à rede quando ela for necessária. Isso permite, por exemplo, usar mais tarde a energia solar gerada durante o dia. Os 2.997 MW são a potência somada dos projetos, não o volume de energia armazenada.'] },
@@ -77,12 +72,12 @@ export const articles: Article[] = [
     related: ['pl-big-techs-cade', 'ajuste-fiscal-emendas'],
   },
   {
-    slug: 'brasil-japao-selecao-feminina', category: 'ESPORTE', date: '2026-12-05',
+    slug: 'brasil-japao-selecao-feminina', category: 'ESPORTE', date: '2026-12-05', publishedAt: '2026-12-07T08:03:17-03:00',
     title: 'Seleção feminina perde para o Japão por 4 a 3 no último jogo de 2026',
     summary: 'Priscila, Gio Garbelini e Raissa Bahia marcaram para o Brasil em Okayama; o próximo foco é a Copa de 2027.',
     status: 'Partida encerrada',
     image: '/media/selecao.webp', alt: 'Seleção brasileira feminina em campo nos Jogos Olímpicos de 2024', caption: 'Brasil contra a Espanha nos Jogos Olímpicos de 2024. Foto de arquivo, não do jogo no Japão.', credit: 'Eric Salard', creditUrl: 'https://commons.wikimedia.org/wiki/File:JO_PARIS_2024_MARSEILLE_STADE_VELODROME_1_2_FINALE_FOOTBALL_FEMININ_BRASIL-ESPAGNE_4-2_(53910161519).jpg', license: 'CC BY-SA 2.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/2.0/',
-    updated: '2026-12-07', correction: 'Incluímos a cobertura de ge e UOL, ampliamos o contexto para a Copa de 2027 e trocamos a foto.',
+    updatedAt: '2026-12-07T09:06:19-03:00', correction: 'Incluímos a cobertura de ge e UOL, ampliamos o contexto para a Copa de 2027 e trocamos a foto.',
     lead: 'A seleção brasileira feminina perdeu por 4 a 3 para o Japão em Okayama, na madrugada de 5 de dezembro de 2026. Foi o último compromisso do Brasil no ano, segundo a Confederação Brasileira de Futebol (CBF). O time volta o foco para a preparação da Copa de 2027, no Brasil.',
     sections: [
       { heading: 'Como foi o jogo?', paragraphs: ['Priscila, Gio Garbelini e Raissa Bahia marcaram os três gols brasileiros. O Japão marcou com Tanikawa, duas vezes, além de Hamano e Ishikawa.'] },
@@ -96,12 +91,14 @@ export const articles: Article[] = [
     related: ['palmeiras-penta-copa-do-brasil', 'yuri-alberto-rescisao-corinthians'],
   },
   {
-    slug: 'ajuste-fiscal-emendas', category: 'DINHEIRO PÚBLICO', date: '2026-12-02',
-    updated: '2026-12-07', correction: 'Conferimos a previsão de envio no Senado e na Câmara. A proposta segue em discussão, aguardando confirmação do protocolo. Também alinhamos a atribuição sobre a relatoria à fonte publicada.',
+    slug: 'ajuste-fiscal-emendas', category: 'DINHEIRO PÚBLICO', date: '2026-12-02', publishedAt: '2026-12-07T08:03:17-03:00',
+    updatedAt: '2026-12-07T09:19:37-03:00', correction: 'Trocamos a capa por uma foto do plenário do Senado. Conferimos a previsão de envio no Senado e na Câmara. A proposta segue em discussão, aguardando confirmação do protocolo. Também alinhamos a atribuição sobre a relatoria à fonte publicada.',
     title: 'PEC do ajuste fiscal prevê corte de até 30% nas emendas, mas ainda está em discussão',
     summary: 'Proposta deve preservar os pisos de saúde e educação; texto final e aprovação no Congresso ainda não estão confirmados.',
     status: 'Proposta em discussão; aguardando confirmação do protocolo',
-    ...congressPhoto,
+    image: '/media/senado.webp', alt: 'Plenário do Senado Federal, em Brasília',
+    caption: 'Plenário do Senado em sessão deliberativa, em foto de arquivo de março de 2024.', credit: 'Roque de Sá/Agência Senado',
+    creditUrl: 'https://commons.wikimedia.org/wiki/File:2024-03-06_Plen%C3%A1rio_do_Senado_02.jpg', license: 'CC BY 2.0', licenseUrl: cc2,
     lead: 'O governo articula no Senado uma proposta de emenda à Constituição (PEC) que prevê cortar até 30% das emendas parlamentares para ajustar as contas públicas. O envio do texto do senador Jaques Wagner (PT-BA) era previsto para 7 de dezembro de 2026. Na checagem desta data, a proposta segue aguardando confirmação do protocolo. Enquanto a proposta está em discussão, o corte não vale.',
     sections: [
       { heading: 'O que pode mudar?', paragraphs: ['O corte de até 30% se refere às emendas parlamentares, não aos pisos da saúde e da educação. Segundo o SBT News, o presidente Luiz Inácio Lula da Silva barrou mudanças nesses pisos.'] },
@@ -119,12 +116,12 @@ export const articles: Article[] = [
     related: ['mp-ministerio-seguranca-publica', 'pl-big-techs-cade'],
   },
   {
-    slug: 'mp-ministerio-seguranca-publica', category: 'POLÍTICA', date: '2026-12-04',
+    slug: 'mp-ministerio-seguranca-publica', category: 'POLÍTICA', date: '2026-12-04', publishedAt: '2026-12-07T08:03:17-03:00',
     title: 'Medida provisória cria Ministério da Segurança Pública',
     summary: 'Geraldo Alckmin assume a partir de janeiro de 2027; Polícia Federal, PRF e Polícia Penal passam para a nova pasta.',
     status: 'MP publicada; início previsto para janeiro',
     image: '/media/prf.webp', alt: 'Polícia Rodoviária Federal em foto de arquivo', caption: 'Polícia Rodoviária Federal em foto de arquivo de 2025.', credit: 'Wilfredor', creditUrl: 'https://commons.wikimedia.org/wiki/File:Policia_Rodoviaria_Federal.jpg', license: 'CC0', licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
-    updated: '2026-12-07', correction: 'Substituímos a foto genérica por uma imagem de arquivo da Polícia Rodoviária Federal.',
+    updatedAt: '2026-12-07T09:06:19-03:00', correction: 'Substituímos a foto genérica por uma imagem de arquivo da Polícia Rodoviária Federal.',
     lead: 'O governo federal criou o Ministério da Segurança Pública por meio da Medida Provisória 1.405/2026, publicada em dezembro. A nova pasta reúne a Polícia Federal, a Polícia Rodoviária Federal e a Polícia Penal, que saem do Ministério da Justiça. Segundo a Agência Senado, Geraldo Alckmin assume a pasta a partir de janeiro de 2027.',
     sections: [
       { heading: 'O que mudou?', paragraphs: ['A medida separa as estruturas de Justiça e de Segurança Pública. A Polícia Federal (PF), a Polícia Rodoviária Federal (PRF) e a Polícia Penal passam para o novo ministério.'] },
@@ -139,8 +136,8 @@ export const articles: Article[] = [
     related: ['ajuste-fiscal-emendas', 'pl-big-techs-cade'],
   },
   {
-    slug: 'lei-dosimetria-stf', category: 'STF', date: '2026-12-04', updated: '2026-12-06',
-    correction: 'Placar atualizado de 5 a 0 para 6 a 0, com o voto de Flávio Dino.',
+    slug: 'lei-dosimetria-stf', category: 'STF', date: '2026-12-04', publishedAt: '2026-12-07T08:03:17-03:00', updatedAt: '2026-12-07T09:06:19-03:00',
+    correction: 'Em 6 de dezembro, o placar passou de 5 a 0 para 6 a 0, com o voto de Flávio Dino. O resumo foi revisado para deixar claro que o placar é parcial.',
     keyPoints: ['Em 6 de dezembro, o STF formou maioria parcial de 6 a 0, após o voto de Flávio Dino.', 'A lei segue suspensa. O julgamento virtual vai até 15 de dezembro e os votos podem mudar.', 'A lei pode beneficiar Jair Bolsonaro e outros 454 condenados. A redução não é automática.'],
     title: 'STF forma maioria de 6 a 0 pela validade da Lei da Dosimetria',
     summary: 'Flávio Dino deu o sexto voto; julgamento virtual segue até 15 de dezembro e a lei permanece suspensa.',
@@ -161,12 +158,12 @@ export const articles: Article[] = [
     related: ['triplex-guaruja-penhora', 'mp-ministerio-seguranca-publica'],
   },
   {
-    slug: 'yuri-alberto-rescisao-corinthians', category: 'ESPORTE', date: '2026-12-03',
+    slug: 'yuri-alberto-rescisao-corinthians', category: 'ESPORTE', date: '2026-12-03', publishedAt: '2026-12-07T08:03:17-03:00',
     title: 'Yuri Alberto pede na Justiça a rescisão do contrato com o Corinthians',
     summary: 'Atacante alega atrasos nos pagamentos; ele terminou 2026 como artilheiro do clube, com 11 gols.',
     status: 'Pedido de rescisão; decisão não confirmada',
     image: '/media/yuri.webp', alt: 'Yuri Alberto com a camisa do Corinthians', caption: 'Yuri Alberto com a camisa do Corinthians em foto de arquivo de 2022.', credit: 'Cris Sevieri', creditUrl: 'https://commons.wikimedia.org/wiki/File:Yuri_Alberto_Corinthians.jpg', license: 'CC BY 4.0', licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
-    updated: '2026-12-07', correction: 'Substituímos a foto genérica por uma imagem de arquivo de Yuri Alberto.',
+    updatedAt: '2026-12-07T09:06:19-03:00', correction: 'Substituímos a foto genérica por uma imagem de arquivo de Yuri Alberto.',
     lead: 'Yuri Alberto acionou a Justiça do Trabalho para pedir a rescisão de seu contrato com o Corinthians, alegando atrasos nos pagamentos, conforme reportagem da CNN Brasil. O pedido foi noticiado em 3 de dezembro de 2026 e não significa que o vínculo já tenha sido encerrado.',
     sections: [
       { heading: 'O que o jogador pede?', paragraphs: ['O atacante quer o encerramento do contrato pela via judicial. Os atrasos são a alegação que fundamenta o pedido; o resultado da ação ainda não está confirmado.'] },
@@ -181,12 +178,14 @@ export const articles: Article[] = [
     related: ['palmeiras-penta-copa-do-brasil', 'brasil-japao-selecao-feminina'],
   },
   {
-    slug: 'pl-big-techs-cade', category: 'TECNOLOGIA / POLÍTICA', date: '2026-12-06',
+    slug: 'pl-big-techs-cade', category: 'TECNOLOGIA / POLÍTICA', date: '2026-12-06', publishedAt: '2026-12-07T08:03:17-03:00',
     title: 'Câmara aprova projeto que amplia a fiscalização das big techs pelo Cade',
     summary: 'Texto aprovado por 311 a 160 vai ao Senado; a proposta trata de concorrência, não de moderação de conteúdo.',
     status: 'Aprovado na Câmara; ainda não é lei',
-    ...congressPhoto,
-    updated: '2026-12-07', correction: 'Substituímos a imagem de ilustração por uma foto de arquivo do Congresso Nacional brasileiro.',
+    image: '/media/plataformas.webp', alt: 'Pessoa usando um smartphone',
+    caption: 'Uso de um smartphone; a foto ilustra o acesso a plataformas digitais, não a votação.', credit: 'bohed/Pixabay',
+    creditUrl: 'https://commons.wikimedia.org/wiki/File:Smartphone_Use.jpg', license: 'CC0', licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
+    updatedAt: '2026-12-07T09:19:37-03:00', correction: 'Trocamos a capa por uma foto ilustrativa de uso de celular, relacionada ao tema das plataformas digitais.',
     lead: 'A Câmara dos Deputados aprovou em Brasília, em 3 de dezembro de 2026, o PL 4.675/2025, que cria no Cade uma superintendência para fiscalizar os mercados digitais. Foram 311 votos a favor, 160 contra e 2 abstenções. A proposta segue para o Senado e ainda não é lei.',
     sections: [
       { heading: 'O que foi aprovado?', paragraphs: ['O projeto cria uma estrutura no Conselho Administrativo de Defesa Econômica (Cade) para acompanhar a concorrência nos mercados digitais. O placar registra a votação na Câmara, não a conclusão da tramitação.'] },
@@ -203,12 +202,12 @@ export const articles: Article[] = [
     related: ['leiloes-baterias-energia', 'ajuste-fiscal-emendas'],
   },
   {
-    slug: 'palmeiras-penta-copa-do-brasil', category: 'ESPORTE', date: '2026-12-06',
+    slug: 'palmeiras-penta-copa-do-brasil', category: 'ESPORTE', date: '2026-12-06', publishedAt: '2026-12-07T08:03:17-03:00',
     title: 'Palmeiras vence o Grêmio por 2 a 1 e conquista a quinta Copa do Brasil',
     summary: 'Flaco López e Jhon Arias marcaram no Mané Garrincha; o clube estreia na Intercontinental em 9 de dezembro.',
     status: 'Título confirmado',
     image: '/media/mane-garrincha.webp', alt: 'Estádio Mané Garrincha, em Brasília', caption: 'Estádio Mané Garrincha, palco da final, em foto de arquivo de 2025.', credit: 'Tociaa', creditUrl: 'https://commons.wikimedia.org/wiki/File:Est%C3%A1dio_Nacional_de_Bras%C3%ADlia_Man%C3%A9_Garrincha_-_Bras%C3%ADlia_-_20250620102555.jpg', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
-    updated: '2026-12-07', correction: 'Incluímos foto de arquivo do estádio da final e explicamos a relação do título com a Supercopa.',
+    updatedAt: '2026-12-07T09:06:19-03:00', correction: 'Incluímos foto de arquivo do estádio da final e explicamos a relação do título com a Supercopa.',
     lead: 'O Palmeiras venceu o Grêmio por 2 a 1 em 6 de dezembro de 2026, no estádio Mané Garrincha, em Brasília, e conquistou o pentacampeonato da Copa do Brasil. Flaco López e Jhon Arias fizeram os gols do título, diante de 67.072 torcedores, segundo a cobertura da final.',
     sections: [
       { heading: 'Como foi o jogo?', paragraphs: ['Flaco López marcou de pênalti, confirmado após análise do VAR. Jhon Arias fez o outro gol do Palmeiras, e Wallace descontou para o Grêmio.'] },
@@ -225,11 +224,14 @@ export const articles: Article[] = [
     related: ['brasil-japao-selecao-feminina', 'yuri-alberto-rescisao-corinthians'],
   },
   {
-    slug: 'maioridade-penal-16-anos', category: 'POLÍTICA / CONGRESSO', date: '2026-12-07',
+    slug: 'maioridade-penal-16-anos', category: 'POLÍTICA / CONGRESSO', date: '2026-12-07', publishedAt: '2026-12-07T09:06:19-03:00',
     title: 'Comissão da Câmara prevê votar em 8 de dezembro proposta que reduz maioridade penal para 16 anos',
     summary: 'Parecer de Mendonça Filho propõe a mudança para todos os crimes; o texto está em discussão e não é lei.',
     status: 'Proposta em discussão; não aprovada',
-    ...congressPhoto,
+    image: '/media/camara.webp', alt: 'Plenário da Câmara dos Deputados, em Brasília',
+    caption: 'Plenário Ulysses Guimarães da Câmara dos Deputados, em foto de arquivo de 2024; não é a reunião da comissão especial.', credit: 'Boaventuravinicius',
+    creditUrl: 'https://commons.wikimedia.org/wiki/File:Plen%C3%A1rio_Ulysses_Guimar%C3%A3es.jpg', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+    updatedAt: '2026-12-07T09:19:37-03:00', correction: 'Substituímos a capa por foto de arquivo do plenário da Câmara dos Deputados.',
     lead: 'A comissão especial da Câmara dos Deputados tem votação prevista para 8 de dezembro de 2026 sobre o parecer que propõe reduzir a maioridade penal de 18 para 16 anos para todos os crimes. O relator, Mendonça Filho (PL-PE), apresentou o parecer em 2 de dezembro. Após pedido de vista coletiva, a votação ficou para o dia 8. A regra atual não muda com a apresentação do texto.',
     sections: [
       { heading: 'O que a proposta prevê?', paragraphs: ['O parecer reúne as PECs 32/2015, 8/2026 e 9/2026. Propõe unidades separadas para jovens de 16 e 17 anos e condições diferenciadas de cumprimento de pena.'] },

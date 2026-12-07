@@ -37,3 +37,24 @@
 .nav-links a{min-height:44px;display:flex;align-items:center}
 .search-home{padding-top:14px}
 @media(max-width:620px){.hero-meta{flex-wrap:wrap}.nav-links{gap:17px}.header-main{gap:8px}}
+
+/* Keep the desktop masthead intact; use a touch-size, native disclosure on phones. */
+.mobile-categories{display:none}
+.wide-category-links{display:flex;gap:5px 22px;align-items:center;flex-wrap:wrap}
+.category-labels{display:inline-flex;flex-wrap:wrap;gap:4px!important;align-items:center}
+.category-labels>span{display:inline-block;border-radius:2px;padding:3px 6px;font-size:10px;line-height:1.25;letter-spacing:.025em;color:var(--navy)!important;background:#edf1f6;font-weight:700}
+.category-labels>.primary-label{background:var(--navy);color:white!important}
+.story-topline{align-items:flex-start}
+@media(max-width:640px){
+  .nav-bar{height:auto;min-height:46px;overflow:visible;display:block}
+  .nav-bar .nav-links,.article-category-nav .wide-category-links,.nav-bar .nav-tag{display:none}
+  .mobile-categories{display:block;width:100%;color:var(--navy)}
+  .mobile-categories summary{cursor:pointer;display:flex;align-items:center;gap:8px;min-height:44px;font-weight:750;font-size:14px}
+  .mobile-categories summary::-webkit-details-marker{display:none}
+  .mobile-categories summary::after{content:'+';font-size:20px;color:var(--red);margin-left:auto}
+  .mobile-categories[open] summary::after{content:'−'}
+  .mobile-category-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:10px;border-top:1px solid var(--line);padding-bottom:4px}
+  .mobile-category-links a{min-height:44px;display:flex;align-items:center;font-size:14px;line-height:1.25;font-weight:650}
+  .story-body{min-width:0;overflow-wrap:anywhere}
+  .primary-button,.listen-button,.spotify-button{min-height:44px}
+}

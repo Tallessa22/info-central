@@ -30,10 +30,18 @@ function categoryMatches(slug: CategorySlug, article: Article) {
 }
 
 export function newestFirst(items: readonly Article[]) {
-  return [...items].sort((a, b) => b.date.localeCompare(a.date) || (b.time ?? '').localeCompare(a.time ?? '') || a.title.localeCompare(b.title, 'pt-BR'))
+  return [...items].sort((a, b) => b.date.localeCompare(a.date) || (b.publishedAt ?? '').localeCompare(a.publishedAt ?? '') || a.title.localeCompare(b.title, 'pt-BR'))
 }
 
 export function articlesByCategory(slug: string) {
   const category = getCategory(slug)
   return category ? newestFirst(articles.filter((item) => categoryMatches(category.slug, item))) : []
+}
+
+export function articleCategories(article: Article): string[] {
+  const primary = article.category.split('/').map((tag) => tag.trim())
+  const overlap = CATEGORIES
+    .filter(({ slug }) => categoryMatches(slug, article))
+    .map(({ label }) => label.toLocaleUpperCase('pt-BR'))
+  return Array.from(new Set([...primary, ...overlap]))
 }

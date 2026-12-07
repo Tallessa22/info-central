@@ -2,6 +2,8 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 import { articleImage, articlePath, type Article } from '@/lib/articles'
+import CategoryLabels from './CategoryLabels'
+import { photoBlur } from '@/lib/media'
 import styles from './portal.module.css'
 
 const dateFormatter = new Intl.DateTimeFormat('pt-BR', { day:'numeric', month:'short', year:'numeric', timeZone:'UTC' })
@@ -14,9 +16,9 @@ export default function ArticleList({ items, empty = 'Ainda não há notícias n
       {items.map((item) => (
         <li key={item.slug}>
           <Link className={styles.card} href={articlePath(item.slug)}>
-            <span className={styles.cover}><Image src={articleImage(item, 390)} alt="" fill sizes="(max-width: 580px) 100px, 170px" /></span>
+            <span className={styles.cover}><Image src={articleImage(item, 390)} alt="" fill placeholder="blur" blurDataURL={photoBlur(item.image)} sizes="(max-width: 580px) 100px, 170px" /></span>
             <span className={styles.cardContent}>
-              <span className={styles.cardMeta}><span>{item.category}</span><time dateTime={item.date}>{listArticleDate(item.date)}</time></span>
+              <span className={styles.cardMeta}><CategoryLabels article={item} /><time dateTime={item.date}>{listArticleDate(item.date)}</time></span>
               <strong>{item.title}</strong>
               <span className={styles.cardDescription}>{item.summary}</span>
               <span className={styles.cardStatus}>{item.status}</span>

@@ -19,7 +19,7 @@ export default function PrivacyPage() {
         </section>
         <section>
           <h2>Cadastro para receber notícias</h2>
-          <p>O formulário prepara a solicitação no seu aplicativo de e-mail e não transmite seus dados automaticamente. Se você enviar o pedido, a redação usa o endereço de e-mail e o registro da inscrição para administrar a lista e enviar os conteúdos solicitados. A inscrição é opcional e não é necessária para ler o portal.</p>
+          <p>No modo atual, o formulário prepara a solicitação no seu aplicativo de e-mail e não transmite seus dados automaticamente. Se o envio direto for ativado, o formulário informará isso antes do envio e o provedor configurado processará os dados para entregar o pedido à redação. Se você enviar o pedido, a redação usa o endereço de e-mail e o registro da inscrição para administrar a lista e enviar os conteúdos solicitados. A inscrição é opcional e não é necessária para ler o portal.</p>
           <p>Se quiser parar de receber os envios ou pedir a retirada do e-mail da lista, escreva para <a href={'mailto:' + REDACAO_EMAIL + '?subject=Cancelar%20newsletter'}>{REDACAO_EMAIL}</a> a partir do endereço que cadastrou.</p>
         </section>
         <section>

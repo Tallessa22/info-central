@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { articlePath, articles, type Article } from '@/lib/articles'
 import PortalPage, { REDACAO_EMAIL } from '@/app/_components/PortalPage'
-import { listArticleDate } from '@/app/_components/ArticleList'
+import { editorialTimestamp, displayTimestamp } from '@/lib/dates'
 import styles from '@/app/_components/portal.module.css'
 
 export const metadata: Metadata = {
@@ -15,7 +15,7 @@ type CorrectionArticle = Article & { correction?: string }
 export default function CorrectionsPage() {
   const entries = (articles as readonly CorrectionArticle[])
     .filter((article) => Boolean(article.correction?.trim()))
-    .sort((a, b) => (b.updated ?? b.date).localeCompare(a.updated ?? a.date))
+    .sort((a, b) => (b.updatedAt ?? editorialTimestamp(b)).localeCompare(a.updatedAt ?? editorialTimestamp(a)))
 
   return (
     <PortalPage title="Correções" eyebrow="TRANSPARÊNCIA" summary="Entenda como informar um erro e consulte as correções registradas nas matérias.">
@@ -29,7 +29,7 @@ export default function CorrectionsPage() {
           <h2>Registro de correções</h2>
           {entries.length ? entries.map((article) => (
             <article key={article.slug}>
-              <p><Link href={articlePath(article.slug)}>{article.title}</Link> · <time dateTime={article.updated ?? article.date}>{listArticleDate(article.updated ?? article.date)}</time></p>
+              <p><Link href={articlePath(article.slug)}>{article.title}</Link> · <time dateTime={article.updatedAt ?? editorialTimestamp(article)}>{displayTimestamp(article.updatedAt ?? editorialTimestamp(article))}</time></p>
               <p>{article.correction}</p>
             </article>
           )) : <p>Nenhuma correção registrada nesta página até o momento.</p>}

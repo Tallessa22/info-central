@@ -10,7 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...CATEGORIES.map(({ slug }) => ({ url: SITE_URL + categoryPath(slug) })),
     ...articles.map((item) => ({
       url: SITE_URL + articlePath(item.slug),
-      lastModified: item.updated ?? item.date,
+      lastModified: item.updatedAt ?? item.publishedAt ?? item.date,
     })),
   ]
 }

@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { ArrowLeft, ArrowRight, Search } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { CATEGORIES, categoryPath } from '@/lib/categories'
+import MobileCategories from './MobileCategories'
 import styles from './portal.module.css'
 
 export const EDITORIAL_LINKS = [
@@ -34,9 +35,10 @@ export default function PortalPage({ title, eyebrow, summary, children, tools }:
           <Link className="brand" href="/" aria-label="Info Central, início"><span className="brand-name">INFO<span>CENTRAL</span></span></Link>
           <Link className={styles.navLink} href="/busca"><Search size={16} aria-hidden="true" /> Buscar</Link>
         </div>
-        <nav className={`wrap ${styles.categories}`} aria-label="Editorias">
-          {CATEGORIES.map((category) => <Link key={category.slug} href={categoryPath(category.slug)}>{category.label}</Link>)}
-          <Link href="/arquivo">Arquivo</Link>
+        <nav className={`wrap article-category-nav ${styles.categories}`} aria-label="Editorias">
+          <MobileCategories />
+          <div className="wide-category-links">{CATEGORIES.map((category) => <Link key={category.slug} href={categoryPath(category.slug)}>{category.label}</Link>)}
+          <Link href="/arquivo">Arquivo</Link></div>
         </nav>
       </header>
       <main className={styles.main}>

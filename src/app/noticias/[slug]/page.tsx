@@ -5,15 +5,12 @@ import { notFound } from 'next/navigation'
 import { ArrowLeft, ArrowRight, ArrowUpRight, Headphones } from 'lucide-react'
 import { articles, getArticle, articlePath, articleImage, readingMinutes, SITE_URL, SPOTIFY_URL } from '@/lib/articles'
 import { EDITORIAL_LINKS } from '@/app/_components/PortalPage'
-import { IMAGE_PLACEHOLDER } from '@/lib/media'
+import { editorialTimestamp, displayTimestamp } from '@/lib/dates'
+import { photoBlur } from '@/lib/media'
 import ShareLinks from './ShareLinks'
 import styles from './article.module.css'
 
 type ArticlePageProps = { params: { slug: string } }
-
-const dateFormatter = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'long', timeZone: 'UTC' })
-const formatDate = (date: string) => dateFormatter.format(new Date(date + 'T12:00:00Z'))
-const publicationTimestamp = (date: string, time?: string) => time ? date + 'T' + time + ':00-03:00' : date
 
 export const dynamicParams = false
 
@@ -37,8 +34,8 @@ export function generateMetadata({ params }: ArticlePageProps): Metadata {
       description: item.summary,
       siteName: 'Info Central',
       locale: 'pt_BR',
-      publishedTime: publicationTimestamp(item.date, item.time),
-      ...(item.updated ? { modifiedTime: item.updated } : {}),
+      publishedTime: editorialTimestamp(item),
+      ...(item.updatedAt ? { modifiedTime: item.updatedAt } : {}),
       authors: ['Info Central'],
       section: item.category,
       images: [{ url: image, alt: item.alt }],
@@ -71,8 +68,8 @@ export default function ArticlePage({ params }: ArticlePageProps) {
     image: [new URL(articleImage(item, 1400), SITE_URL).href],
     author: { '@type': 'Organization', name: 'Info Central', url: SITE_URL },
     publisher: { '@type': 'Organization', name: 'Info Central', url: SITE_URL },
-    datePublished: publicationTimestamp(item.date, item.time),
-    ...(item.updated ? { dateModified: item.updated } : {}),
+    datePublished: editorialTimestamp(item),
+    ...(item.updatedAt ? { dateModified: item.updatedAt } : {}),
     inLanguage: 'pt-BR',
   }
 
@@ -103,17 +100,17 @@ export default function ArticlePage({ params }: ArticlePageProps) {
             <div className={styles.details}>
               <span className={styles.byline}>Por <strong>Info Central</strong></span>
               <span>
-                Publicado em <time dateTime={publicationTimestamp(item.date, item.time)}>{formatDate(item.date)}{item.time ? ' às ' + item.time + ' (Brasília)' : ''}</time>
+                Publicado em <time dateTime={editorialTimestamp(item)}>{displayTimestamp(editorialTimestamp(item))}</time>
               </span>
               
               <span>{readingMinutes(item)} min de leitura</span>
             </div>
-            {item.updated && item.correction && <p className="article-update"><strong>Atualizado em <time dateTime={item.updated}>{formatDate(item.updated).replace(' de ' + item.updated.slice(0, 4), '')}</time>:</strong> {item.correction.charAt(0).toLowerCase() + item.correction.slice(1)}</p>}
+            {item.updatedAt && item.correction && <p className="article-update"><strong>Atualizado em <time dateTime={item.updatedAt}>{displayTimestamp(item.updatedAt)}</time>:</strong> {item.correction.charAt(0).toLowerCase() + item.correction.slice(1)}</p>}
           </header>
 
           <figure className={styles.figure}>
             <div className={styles.heroImage}>
-              <Image src={articleImage(item, 1500)} alt={item.alt} fill priority placeholder="blur" blurDataURL={IMAGE_PLACEHOLDER} sizes="(max-width: 640px) calc(100vw - 36px), (max-width: 970px) calc(100vw - 64px), 920px" />
+              <Image src={articleImage(item, 1500)} alt={item.alt} fill priority placeholder="blur" blurDataURL={photoBlur(item.image)} sizes="(max-width: 640px) calc(100vw - 36px), (max-width: 970px) calc(100vw - 64px), 920px" />
             </div>
             <figcaption>
               <span><strong>Imagem ilustrativa.</strong> {item.caption}</span>

@@ -4,7 +4,9 @@ import { ArrowRight, ArrowUpRight, Headphones, Radio } from 'lucide-react'
 import { articles, articlePath, articleImage } from '@/lib/articles'
 import { CATEGORIES, categoryPath, newestFirst } from '@/lib/categories'
 import { EDITORIAL_LINKS, SearchForm, REDACAO_EMAIL } from '@/app/_components/PortalPage'
-import { FACEBOOK_PAGE, IMAGE_PLACEHOLDER } from '@/lib/media'
+import CategoryLabels from '@/app/_components/CategoryLabels'
+import MobileCategories from '@/app/_components/MobileCategories'
+import { FACEBOOK_PAGE, photoBlur } from '@/lib/media'
 
 const newest = newestFirst(Array.from(new Map(articles.map((item) => [item.slug, item])).values()))
 const featured = articles.find(({ slug }) => slug === 'ajuste-fiscal-emendas')!
@@ -34,18 +36,18 @@ export default function Home() {
     <div className="topline"><div className="wrap topline-inner"><span><span className="live-dot" /> Redação Info Central</span><Link href="/contato">Fale com a redação <ArrowUpRight size={13} /></Link></div></div>
 
     <header className="site-header"><div className="wrap header-main"><Brand /><div className="header-right"><span className="header-note">Notícia com contexto.<br /><b>Sem ruído.</b></span><a href="https://open.spotify.com/show/6b0Z3EH6ovpnc1wL0Ya0ta" target="_blank" rel="noreferrer" className="listen-button"><Headphones size={16} /> Ouvir o podcast <ArrowUpRight size={14} /></a></div></div>
-      <nav className="nav-bar wrap" aria-label="Navegação principal"><div className="nav-links">{CATEGORIES.map(({ slug, label }) => <Link key={slug} href={categoryPath(slug)}>{label}</Link>)}<Link href="/arquivo">Arquivo</Link></div><span className="nav-tag">JORNALISMO INDEPENDENTE <span>✳</span></span></nav>
+      <nav className="nav-bar wrap" aria-label="Navegação principal"><MobileCategories /><div className="nav-links">{CATEGORIES.map(({ slug, label }) => <Link key={slug} href={categoryPath(slug)}>{label}</Link>)}<Link href="/arquivo">Arquivo</Link></div><span className="nav-tag">JORNALISMO INDEPENDENTE <span>✳</span></span></nav>
     </header>
 
-    <section className="hero wrap" aria-labelledby="hero-title"><div className="hero-copy"><div className="hero-kicker"><span className="kicker-line" /> EM DESTAQUE</div><h1 id="hero-title">{featured.title}</h1><p className="hero-summary !text-sm">{featured.summary}</p><div className="hero-meta"><span className="meta-category">{featured.category}</span><span>{featured.status}</span></div><Link className="primary-button" href={articlePath(featured.slug)}>Leia a matéria <ArrowRight size={17} /></Link></div><div className="hero-image"><Image src={articleImage(featured, 1450)} alt={featured.alt} fill priority placeholder="blur" blurDataURL={IMAGE_PLACEHOLDER} sizes="(max-width: 800px) 100vw, 58vw" className="cover-image" /><div className="hero-image-shade" /><div className="image-caption"><span>IMAGEM ILUSTRATIVA</span><span>{featured.credit}</span></div></div></section>
+    <section className="hero wrap" aria-labelledby="hero-title"><div className="hero-copy"><div className="hero-kicker"><span className="kicker-line" /> EM DESTAQUE</div><h1 id="hero-title">{featured.title}</h1><p className="hero-summary !text-sm">{featured.summary}</p><div className="hero-meta"><span className="meta-category">{featured.category}</span><span>{featured.status}</span></div><Link className="primary-button" href={articlePath(featured.slug)}>Leia a matéria <ArrowRight size={17} /></Link></div><div className="hero-image"><Image src={articleImage(featured, 1450)} alt={featured.alt} fill priority placeholder="blur" blurDataURL={photoBlur(featured.image)} sizes="(max-width: 800px) 100vw, 58vw" className="cover-image" /><div className="hero-image-shade" /><div className="image-caption"><span>IMAGEM ILUSTRATIVA</span><span>{featured.credit}</span></div></div></section>
 
     <div className="wrap search-home"><SearchForm /></div>
 
     <section className="latest wrap" id="ultimas"><SectionHeading eyebrow="ACOMPANHE" title="Últimas notícias" href="/arquivo" linkLabel="Ver arquivo" /><div className="story-grid">{newest.map((story, index) => <article className={`story-card ${index === 0 ? 'story-feature' : ''}`} id={storyIds[story.slug] ?? story.slug} key={story.slug}>
       <Link className="story-card-link" href={articlePath(story.slug)} aria-labelledby={`titulo-${story.slug}`}>
-        <div className="story-image"><Image src={articleImage(story, 900)} alt={story.alt} fill placeholder="blur" blurDataURL={IMAGE_PLACEHOLDER} sizes="(max-width: 620px) 38vw, (max-width: 900px) 50vw, 25vw" className="cover-image" /><span className="story-number">{String(index + 1).padStart(2, '0')}</span></div>
+        <div className="story-image"><Image src={articleImage(story, 900)} alt={story.alt} fill placeholder="blur" blurDataURL={photoBlur(story.image)} sizes="(max-width: 620px) 38vw, (max-width: 900px) 50vw, 25vw" className="cover-image" /><span className="story-number">{String(index + 1).padStart(2, '0')}</span></div>
         <div className="story-body [&_p]:!text-sm [&_time]:!text-xs">
-          <div className="story-topline"><span>{story.category}</span><time dateTime={story.date}>{cardDate.format(new Date(story.date + 'T12:00:00Z')).toUpperCase()}</time></div>
+          <div className="story-topline"><CategoryLabels article={story} /><time dateTime={story.date}>{cardDate.format(new Date(story.date + 'T12:00:00Z')).toUpperCase()}</time></div>
           <h3 id={`titulo-${story.slug}`}>{story.title}</h3><p>{story.summary}</p>
           <span className="story-status">{story.status}</span><span className="story-more" aria-hidden="true"><ArrowRight size={17} /></span>
         </div>
