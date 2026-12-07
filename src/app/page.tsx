@@ -6,6 +6,16 @@ const image = (id: string, width = 1400) => `https://images.unsplash.com/${id}?a
 
 const stories = [
   {
+    category: 'JUSTIÇA', title: 'Tríplex do Guarujá: Justiça bloqueia R$ 1,53 milhão para pagar dívida com espólio de Marisa Letícia',
+    summary: 'A Justiça de São Paulo determinou a penhora de até R$ 1.530.455,01 dos recursos do leilão do tríplex. O detalhe que muda a história: a dívida é pelo apartamento 141-A, unidade convencional comprada por Marisa Letícia em 2005, e não pelo tríplex. O bloqueio não significa que o dinheiro já foi pago nem que Lula era dono do imóvel.',
+    date: '06 DEZ, 2026', source: 'Gazeta Mercantil', sourceUrl: 'https://gazetamercantil.com/lula-triplex-guaruja-justica-bloqueio-milhao-marisa-leticia', image: 'photo-1486406146926-c627a92ad1ab', alt: 'Prédio residencial em imagem ilustrativa',
+  },
+  {
+    category: 'TECNOLOGIA', title: 'Brasil contrata 93 projetos de baterias para guardar energia solar e usar à noite',
+    summary: 'Dois leilões realizados em 2 e 4 de dezembro contrataram 2.997 MW em 93 projetos de armazenamento, com R$ 20,43 bilhões em investimentos. As baterias carregam quando há sobra de energia e devolvem à rede nos horários de pico. O início do suprimento está previsto para 1º de agosto de 2028.',
+    date: '05 DEZ, 2026', source: 'UOL', sourceUrl: 'https://economia.uol.com.br/noticias/redacao/2026/12/04/leiloes-de-baterias-contratam-quase-3-gw-e-atraem-r-2043-bilhoes.ghtm', image: 'photo-1509391366360-2e959784a276', alt: 'Painéis solares em imagem ilustrativa',
+  },
+  {
     category: 'ESPORTE', title: 'Seleção perde para o Japão por 4 a 3',
     summary: 'A seleção brasileira feminina perdeu para o Japão por 4 a 3 em Okayama, na madrugada de 5 de dezembro, no último compromisso de 2026. Gols do Brasil: Priscila, Gio Garbelini e Raissa Bahia. Agora é preparação para a Copa de 2027, no Brasil.',
     date: '05 DEZ, 2026', source: 'UOL', sourceUrl: 'https://facebook.com/100085672534825/posts/pfbid0uNaYCGEEFXoA2DS8VJfVjkimhNj3ANP8EqgSqk3SUHEitrvqJS7GkaJXs2DraK9fl/', image: 'photo-1522778119026-d647f0596c20', alt: 'Jogadoras disputam uma partida de futebol em um estádio, em imagem ilustrativa',
@@ -32,8 +42,8 @@ const stories = [
   },
 ]
 
-const featured = stories[1]
-const storyIds = ['selecao-feminina', 'ajuste-fiscal', 'seguranca-publica', 'dosimetria', 'corinthians']
+const featured = stories[3]
+const storyIds = ['triplex-guaruja', 'baterias-energia', 'selecao-feminina', 'ajuste-fiscal', 'seguranca-publica', 'dosimetria', 'corinthians']
 
 function Brand() {
   return <Link href="#inicio" className="brand" aria-label="Info Central, início"><span className="brand-name">INFO<span>CENTRAL</span></span></Link>
