@@ -60,8 +60,15 @@ export default function Home() {
         <SectionHeading eyebrow="INFO CENTRAL" title="Vídeos" />
         <div className="audit-video-grid">
           <article className="video-card">
-            <iframe src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F3754000898106566%2F&show_text=false&width=500&height=889" width="500" height="889" style={{ width: '100%', aspectRatio: '9 / 16', display: 'block', border: 0, background: '#07172d' }} scrolling="no" frameBorder="0" allowFullScreen allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" loading="lazy" title="Vídeo de reação: estrutura de comércio cede após passagem de carreta" />
-            <div className="video-copy"><span>VÍDEO DE REAÇÃO · TRÂNSITO</span><h3>Estrutura de comércio cede após passagem de carreta</h3><p style={{ fontSize: 10, lineHeight: 1.6, color: '#c6d0de', margin: '8px 0 10px' }}>Local e causa não confirmados.</p><a className="text-link" href="https://facebook.com/reel/3754000898106566/" target="_blank" rel="noopener noreferrer">Ver no Facebook <ArrowUpRight size={14} /></a></div>
+            <video controls playsInline preload="none" poster="/media/react-carreta-poster.webp" aria-label="Vídeo de reação: estrutura de comércio cede após passagem de carreta">
+              <source src="/media/react-carreta.mp4" type="video/mp4" />
+            </video>
+            <div className="video-copy">
+              <span>VÍDEO DE REAÇÃO · TRÂNSITO</span>
+              <h3>Estrutura de comércio cede após passagem de carreta</h3>
+              <p style={{ fontSize: 10, lineHeight: 1.6, color: '#c6d0de', margin: '8px 0 10px' }}>Local e causa não confirmados. Reação ilustrativa criada com IA.</p>
+              <a className="text-link" href="https://www.tiktok.com/@jardisonbarbosa17/video/7703995698890558726" target="_blank" rel="noopener noreferrer">Vídeo original: @jardisonbarbosa17 <ArrowUpRight size={14} /></a>
+            </div>
           </article>
           <article className="video-card">
             <video controls playsInline preload="none" poster="/media/baterias-poster.webp" aria-label="Reportagem sobre os leilões de baterias">
