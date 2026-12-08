@@ -2,6 +2,7 @@ export const FACEBOOK_PAGE = 'https://www.facebook.com/GIOVANAFA22'
 export const FACEBOOK_PAGE_ID = '100621512802308'
 
 const coverPreviews: Record<string, string> = {
+  "/media/maioridade-penal-ilustracao.webp": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAADQAwCdASoYAA4APpE4l0eloyIhMAgAsBIJQBOgBDw9m4EMvW/Y6gAA/vk/REYtIqRHSrn+QLmv0g3SNFns7fyHzTwYEyOZpIqNc5btP2vfi8fj7zrincaM5L35HcknJMNFERhgAAA=",
   "/media/baterias.webp": "data:image/webp;base64,UklGRpgAAABXRUJQVlA4IIwAAAAwBACdASoYABIAPuFgo0yopaMiMBgMARAcCUAToAF6A6EoSTMsy6z/9AAA8dVtdWrJKIqNJTV/RzgUhw2x1Aj46ujkGtLLoyvtuxetIV9Dtrq3iwa1HDRcaweDqSv9QHa7VmVaZrNobR7jTRJdK//y1f+0xNF6esWEQh3HrRZF2/h2t9XDOXj+TBAAAA==",
   "/media/camara.webp": "data:image/webp;base64,UklGRsoAAABXRUJQVlA4IL4AAAAQBQCdASoYABIAPuForFEopaQiqAgBEBwJQBWECIAcO3NQnovhaXoL0Ijqr2W9NiSgAOJ37ev8vXRcbVHlbK5dwQSJRGGRC6GT3LqS309n9cMlMPfKYN420nDzf32lPvCKWOzU2tffqdPuOiIkyk16TBcufkhPKVj8/MD7E9UiDd1UvMaRURHlQVFzmX+SOB9Ov/sgK0xkFCOZhRMGTTMcgmGYDiJEP+8mdosSSH5OkEt237i1pYYTAF9VCAAA",
   "/media/edificio.webp": "data:image/webp;base64,UklGRrYAAABXRUJQVlA4IKoAAACwBACdASoYABAAPuFcp0yopSOiMAgBEBwJZQCdB2pTZhnmxzuZiHKQVj8fBOnQAPz7ydDi9tvC/jcweH8qL+E+gKDTyL6yeaIxxvnyJYRa5AgWPq2AjArCLafyBKJmPsfGXcmteCI8m4wZelIOhq0wyX2m+P+X4KFtgWc3CSGdG+8BZOvdLbmwnfAaComfjPhdCmNyOrrs4d2HOGDYro0H40E+dnzgrIAAAA==",
