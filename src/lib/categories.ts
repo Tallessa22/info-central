@@ -4,6 +4,7 @@ export const CATEGORIES = [
   { slug: 'politica', label: 'Política', description: 'Decisões de governo, políticas públicas e propostas em discussão.' },
   { slug: 'dinheiro-publico', label: 'Dinheiro público', description: 'Orçamento, emendas e decisões sobre o uso dos recursos públicos.' },
   { slug: 'congresso', label: 'Congresso', description: 'Projetos, votações e a tramitação das propostas na Câmara e no Senado.' },
+  { slug: 'justica', label: 'Justiça', description: 'Casos judiciais, decisões dos tribunais e seus desdobramentos.' },
   { slug: 'stf', label: 'STF', description: 'Julgamentos e decisões do Supremo Tribunal Federal, com o andamento de cada caso.' },
   { slug: 'esporte', label: 'Esporte', description: 'Resultados, competições e notícias dos clubes e das seleções.' },
   { slug: 'tecnologia', label: 'Tecnologia', description: 'Energia, mercados digitais e mudanças tecnológicas que afetam o dia a dia.' },
@@ -25,7 +26,7 @@ function categoryMatches(slug: CategorySlug, article: Article) {
   if (slug === 'congresso') return congressStories.has(article.slug) || article.category.includes('CONGRESSO')
   if (slug === 'politica') return article.category.includes('POLÍTICA') || article.slug === 'maioridade-penal-16-anos'
   return article.category.split('/').map((tag) => tag.trim()).includes({
-    'dinheiro-publico': 'DINHEIRO PÚBLICO', stf: 'STF', esporte: 'ESPORTE', tecnologia: 'TECNOLOGIA',
+    'dinheiro-publico': 'DINHEIRO PÚBLICO', stf: 'STF', justica: 'JUSTIÇA', esporte: 'ESPORTE', tecnologia: 'TECNOLOGIA',
   }[slug])
 }
 
