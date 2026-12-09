@@ -128,6 +128,19 @@ export default function Home() {
       <div className="wrap">
         <SectionHeading eyebrow="INFO CENTRAL" title="Vídeos" />
         <div className="audit-video-grid">
+          <article className="video-card" id="react-maioridade-penal">
+            <video controls playsInline preload="none" poster="/media/react-maioridade-penal-poster.webp" aria-label="React: discussão na Câmara sobre a redução da maioridade penal">
+              <source src="/media/react-maioridade-penal.mp4" type="video/mp4" />
+              Seu navegador não oferece suporte a este player.
+            </video>
+            <div className="video-copy">
+              <span>VÍDEO DE REAÇÃO · CONGRESSO</span>
+              <h3>Maioridade penal: o bate-boca na Câmara e o que falta votar</h3>
+              <p style={{ fontSize: 10, lineHeight: 1.6, color: '#c6d0de', margin: '8px 0 10px' }}>A comissão aprovou o parecer, mas a proposta ainda não é lei. Trecho da discussão: Sargento Fahur / X.</p>
+              <Link className="text-link" href="/noticias/maioridade-penal-16-anos">Leia a matéria <ArrowRight size={14} /></Link>
+              <a className="text-link" href="https://x.com/SargentoFAHUR/status/2130358297488138263" target="_blank" rel="noopener noreferrer">Veja a gravação original <ArrowUpRight size={14} /></a>
+            </div>
+          </article>
           <article className="video-card">
             <video controls playsInline preload="none" poster="/media/react-carreta-poster.webp" aria-label="Vídeo de reação: estrutura de comércio cede após passagem de carreta">
               <source src="/media/react-carreta.mp4" type="video/mp4" />
