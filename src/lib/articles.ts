@@ -12,6 +12,7 @@ export type Article = {
   license?: string
   licenseUrl?: string
   keyPoints?: string[]
+  video?: { src: string; poster: string; title: string; summary: string }
   status: string
   image: string
   alt: string
@@ -31,6 +32,30 @@ const court = '/media/justica.webp'
 const cc2 = 'https://creativecommons.org/licenses/by/2.0/'
 
 export const articles: Article[] = [
+  {
+    slug: 'cide-digital-compras-online', category: 'DINHEIRO PÚBLICO / TECNOLOGIA', date: '2026-12-10', publishedAt: '2026-12-10',
+    title: 'CIDE-Digital pode encarecer compras online? Entenda quem pagaria os 5%',
+    summary: 'A Câmara aprovou a proposta que cobra grandes plataformas digitais. A contribuição não é de 5% sobre cada compra e não obriga repasse ao consumidor.',
+    status: 'Em tramitação no Senado; ainda não está em vigor',
+    image: '/media/cide-digital-capa.webp', alt: 'Ilustração de compras por celular e da contribuição proposta de 5%', caption: 'Arte editorial sobre a contribuição proposta. Não representa comprovante, cobrança real ou reajuste anunciado.', credit: 'Info Central',
+    video: { src: '/media/react-cide-digital.mp4', poster: '/media/react-cide-digital-poster.webp', title: 'Veja o react: sua compra na Shopee vai ficar mais cara?', summary: 'O vídeo explica que a Câmara aprovou o projeto, que ele ainda não está em vigor e que os 5% propostos incidem sobre a remuneração da plataforma pelo serviço de intermediação, não sobre o valor inteiro da compra. Um eventual repasse não é obrigatório.' },
+    lead: 'A Câmara dos Deputados aprovou em 9 de dezembro de 2026 o PL 6.155/2026, que propõe criar a CIDE-Digital. O texto chegou ao Senado em 10 de dezembro. A proposta prevê uma contribuição de 5% sobre receitas de serviços digitais abrangidos prestados por grandes plataformas que cumpram os critérios do projeto. Isso não significa que cada compra vai custar 5% a mais.',
+    keyPoints: ['O texto prevê cobrança das grandes plataformas enquadradas, não do pequeno lojista ou do consumidor.', 'Na intermediação, os 5% incidem sobre a remuneração da plataforma, não sobre todo o pedido.', 'O projeto não é lei em vigor e não determina repasse ao consumidor.'],
+    sections: [
+      { heading: 'Quem pagaria a contribuição?', paragraphs: ['Pelo texto aprovado na Câmara, a contribuição seria devida por grandes grupos econômicos que atinjam dois limites no ano anterior: receita bruta global de pelo menos 750 milhões de euros e pelo menos R$ 100 milhões em receitas dos serviços digitais alcançados no Brasil. A intermediação de vendas é uma das atividades abrangidas.'] },
+      { heading: 'Como seria a conta num marketplace?', paragraphs: ['O texto exclui da base de cálculo o dinheiro de terceiros que apenas passa pela plataforma. Na intermediação, a base é o que a própria plataforma recebe pelo serviço.', 'Exemplo hipotético: se uma compra for de R$ 100 e a plataforma ficar com R$ 10 pela intermediação, 5% de R$ 10 são R$ 0,50. Não são R$ 5 sobre o pedido. O exemplo não representa a comissão real de nenhum aplicativo.'] },
+      { heading: 'O que muda para você', paragraphs: ['O texto não manda aumentar preços nem comissões. Se o projeto avançar, a plataforma pode absorver o custo ou decidir reajustar suas próprias taxas. Uma eventual mudança no preço do produto depende também das decisões dos vendedores. Não há aumento confirmado para uma compra por causa dessa proposta.'] },
+      { heading: 'O que vem agora', paragraphs: ['O Senado aprovou a urgência em 10 de dezembro. Urgência acelera a análise, mas não equivale à aprovação do projeto. A tramitação oficial consultada ainda não registrava aprovação final do texto no Senado.'] },
+      { heading: 'É a mesma proposta sobre as big techs e o Cade?', paragraphs: ['Não. A CIDE-Digital é uma proposta de contribuição sobre serviços digitais. O projeto ligado ao Cade é uma discussão separada sobre concorrência em mercados digitais.'] },
+    ],
+    sources: [
+      { name: 'Câmara dos Deputados · aprovação do PL 6.155/2026', url: 'https://www.camara.leg.br/noticias/1328054-camara-aprova-projeto-do-ajuste-fiscal-que-taxa-big-techs-e-rejeita-liberacao-de-cigarros-eletronicos' },
+      { name: 'Senado Federal · texto recebido da Câmara (arts. 7º e 9º)', url: 'https://legis.senado.leg.br/sdleg-getter/documento?disposition=inline&dm=10390076&mime=application%2Fpdf#page=7' },
+      { name: 'Senado Federal · tramitação do PL 6.155/2026', url: 'https://www25.senado.leg.br/web/atividade/materias/-/materia/176914' },
+      { name: 'Senado Federal · sessão de 10 de dezembro', url: 'https://www25.senado.leg.br/web/atividade/sessao-plenaria/-/pauta/608446' },
+    ],
+    related: ['ajuste-fiscal-emendas', 'pl-big-techs-cade'],
+  },
   {
     slug: 'triplex-guaruja-penhora', category: 'JUSTIÇA', date: '2026-12-06', publishedAt: '2026-12-06T22:34:59-03:00',
     updatedAt: '2026-12-07T09:06:19-03:00', correction: 'Acrescentamos a consulta pública ao processo e reportagens que cobriram a decisão. A íntegra da ordem não está no andamento público.',

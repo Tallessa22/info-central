@@ -100,3 +100,16 @@
   .related a { padding: 13px; }
   .podcast { padding: 21px; }
 }
+
+.articleVideo {
+  margin: 1.75rem 0;
+}
+.articleVideo video {
+  display: block;
+  width: min(100%, 350px);
+  height: auto;
+  aspect-ratio: 9 / 16;
+  margin: 1rem auto;
+  border-radius: 14px;
+  background: #111b2e;
+}

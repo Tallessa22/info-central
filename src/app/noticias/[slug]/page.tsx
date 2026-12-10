@@ -120,6 +120,17 @@ export default function ArticlePage({ params }: ArticlePageProps) {
 
           <div className={styles.body}>
             <p className={styles.lead}>{item.lead}</p>
+            {item.video && (
+              <section className={styles.articleVideo} aria-labelledby="video-da-materia">
+                <h2 id="video-da-materia">{item.video.title}</h2>
+                <video controls playsInline preload="metadata" poster={item.video.poster} aria-labelledby="video-da-materia" aria-describedby="resumo-do-video">
+                  <source src={item.video.src} type="video/mp4" />
+                  <a href={item.video.src}>Abrir o vídeo em MP4</a>
+                </video>
+                <p id="resumo-do-video">{item.video.summary}</p>
+              </section>
+            )}
+
             {item.keyPoints && <section aria-labelledby="em-resumo" className="article-update">
               <h2 id="em-resumo">Em resumo</h2>
               <ul>{item.keyPoints.map((point) => <li key={point}>{point}</li>)}</ul>

@@ -17,6 +17,7 @@ export function getCategory(slug: string) { return CATEGORIES.find((item) => ite
 
 const congressStories = new Set([
   'ajuste-fiscal-emendas',
+  'cide-digital-compras-online',
   'mp-ministerio-seguranca-publica',
   'pl-big-techs-cade',
   'maioridade-penal-16-anos',
