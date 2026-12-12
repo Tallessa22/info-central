@@ -41,6 +41,7 @@ export const articles: Article[] = [
     alt: 'Ilustração azul-marinho, vermelha e branca com um tribunal e um documento sobre o orçamento público',
     caption: 'Arte editorial sobre o julgamento no STF e seus possíveis efeitos no orçamento público.',
     credit: 'Info Central',
+    video: { src: '/media/stf-pautas-bomba-reel.mp4', poster: '/media/stf-pautas-bomba-poster.webp', title: 'Veja o vídeo: o que são as “pautas-bomba”?', summary: 'O Reel explica a proposta em julgamento. O placar de 2 a 0 é parcial, de 11 de dezembro, e não representa aprovação.' },
     lead: 'O Supremo Tribunal Federal (STF) começou a julgar às 11h de 11 de dezembro de 2026, no plenário virtual, a Proposta de Súmula Vinculante (PSV) 150. O texto trata das chamadas “pautas-bomba” do Congresso: propostas que aumentam despesas ou diminuem a arrecadação sem mostrar o impacto nas contas públicas.',
     keyPoints: ['Edson Fachin e Gilmar Mendes votaram a favor. O placar parcial registrado em 11 de dezembro foi de 2 a 0.', 'São necessários ao menos oito votos favoráveis. Dois votos não aprovam a proposta.', 'O julgamento virtual está previsto até as 23h59 de 18 de dezembro.'],
     sections: [
