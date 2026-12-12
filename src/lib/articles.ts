@@ -33,6 +33,32 @@ const cc2 = 'https://creativecommons.org/licenses/by/2.0/'
 
 export const articles: Article[] = [
   {
+    slug: 'stf-pautas-bomba-sumula', category: 'STF / DINHEIRO PÚBLICO', date: '2026-12-12', publishedAt: '2026-12-12',
+    title: 'STF julga trava contra “pautas-bomba”; placar parcial foi de 2 a 0 em 11/12',
+    summary: 'A proposta está em julgamento no plenário virtual e ainda não foi aprovada. São necessários ao menos oito votos favoráveis.',
+    status: 'Em julgamento no STF; ainda não aprovada',
+    image: '/media/stf-pautas-bomba-capa.webp',
+    alt: 'Ilustração azul-marinho, vermelha e branca com um tribunal e um documento sobre o orçamento público',
+    caption: 'Arte editorial sobre o julgamento no STF e seus possíveis efeitos no orçamento público.',
+    credit: 'Info Central',
+    lead: 'O Supremo Tribunal Federal (STF) começou a julgar às 11h de 11 de dezembro de 2026, no plenário virtual, a Proposta de Súmula Vinculante (PSV) 150. O texto trata das chamadas “pautas-bomba” do Congresso: propostas que aumentam despesas ou diminuem a arrecadação sem mostrar o impacto nas contas públicas.',
+    keyPoints: ['Edson Fachin e Gilmar Mendes votaram a favor. O placar parcial registrado em 11 de dezembro foi de 2 a 0.', 'São necessários ao menos oito votos favoráveis. Dois votos não aprovam a proposta.', 'O julgamento virtual está previsto até as 23h59 de 18 de dezembro.'],
+    sections: [
+      { heading: 'O que é pauta-bomba', paragraphs: ['“Pauta-bomba” é um apelido para projetos que criam ou aumentam despesas obrigatórias, concedem benefícios fiscais ou reduzem receitas sem indicar como o orçamento vai absorver o efeito. Um exemplo é um desconto em imposto sem estimativa de quanto o governo deixaria de arrecadar.'] },
+      { heading: 'O que propõe a súmula', paragraphs: ['A proposta apresentada em junho pelo ministro Gilmar Mendes prevê considerar inconstitucionais leis ou atos que criem ou alterem despesas obrigatórias ou provoquem renúncia de receita sem estimativa prévia do impacto orçamentário e financeiro. A compensação também deve ser indicada quando a Lei de Responsabilidade Fiscal a exigir.', 'A exigência de estimar o impacto já está no art. 113 do Ato das Disposições Constitucionais Transitórias (ADCT). A súmula, se aprovada e publicada, tornaria esse entendimento obrigatório para os demais órgãos do Judiciário e para a administração pública. A Advocacia-Geral da União (AGU) manifestou apoio à proposta.'] },
+      { heading: 'Placar e o que falta', paragraphs: ['Edson Fachin, presidente do STF e relator do caso, e Gilmar Mendes, autor da proposta, registraram votos favoráveis. O placar parcial de 11 de dezembro era de 2 a 0. A aprovação exige pelo menos oito votos a favor.'] },
+      { heading: 'O que vem agora', paragraphs: ['Pelo calendário do plenário virtual, os ministros podem registrar seus votos até as 23h59 de 18 de dezembro. Um pedido de vista suspende a análise virtual. Já um pedido de destaque leva o julgamento ao plenário físico. A proposta segue em análise, sem decisão final.'] },
+    ],
+    sources: [
+      { name: 'Supremo Tribunal Federal · Processo PSV 150', url: 'https://portal.stf.jus.br/processos/detalhe.asp?incidente=7624830' },
+      { name: 'Supremo Tribunal Federal · Proposta de súmula sobre impacto fiscal', url: 'https://noticias.stf.jus.br/postsnoticias/stf-discutira-proposta-de-sumula-sobre-impacto-fiscal-de-projetos-de-lei-que-aumentam-despesas/' },
+      { name: 'Voto do relator Edson Fachin · íntegra em PDF', url: 'https://arq.migalhas.com.br/arquivos/2026/12/90bf86b9_voto-relator.pdf' },
+      { name: 'Câmara dos Deputados · ADCT, art. 113', url: 'https://www2.camara.leg.br/legin/fed/conadc/1988/constituicao.adct-1988-5-outubro-1988-322234-normaatualizada-pl.html' },
+      { name: 'Lei de Responsabilidade Fiscal (LC 101/2000)', url: 'https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp101.htm' },
+    ],
+    related: ['ajuste-fiscal-emendas', 'cide-digital-compras-online', 'lei-dosimetria-stf'],
+  },
+  {
     slug: 'cide-digital-compras-online', category: 'DINHEIRO PÚBLICO / TECNOLOGIA', date: '2026-12-10', publishedAt: '2026-12-10',
     title: 'CIDE-Digital pode encarecer compras online? Entenda quem pagaria os 5%',
     summary: 'A Câmara aprovou a proposta que cobra grandes plataformas digitais. A contribuição não é de 5% sobre cada compra e não obriga repasse ao consumidor.',

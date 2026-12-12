@@ -2,6 +2,7 @@ export const FACEBOOK_PAGE = 'https://www.facebook.com/GIOVANAFA22'
 export const FACEBOOK_PAGE_ID = '100621512802308'
 
 const coverPreviews: Record<string, string> = {
+  "/media/stf-pautas-bomba-capa.webp": "data:image/webp;base64,UklGRsAAAABXRUJQVlA4ILQAAAAwBQCdASokABQAPtVipU8oJaMiKrgKAQAaiUAYwLGNnQM51aGvPXz/4GGVhJaxei2mWAD+9CYYxMdm3zzh2PIfbuBNvUGM9g1fHrL9bZe3IB3FsMP6WZhBQxjZOx7d7Zki8klXOZv+M6rJbBP3dfqZZARQcb6KzWpo2TviD0No4/jQtPoV8MW1JQAOY6Zwqc0ylcTzeofDu/PvhD21j+nl8Mp249NPUjoOvhGTIyww0kYjwAA=",
   "/media/cide-digital-capa.webp": "data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAACwAwCdASoYAA4ALoVarVaipycnBwCESyAE6ZQANY1XDahyfU+AAAD++uyoz/96mzxQfWljS4HaOuYSpCjy4B1/iJie6NZouF8/sfWbyp4qAucA9gbuSMAdHGv67w2H0cVtxLoh5zYqYz4U7hqDtmfFPrMcfoeAAAA=",
   "/media/maioridade-penal-ilustracao.webp": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAADQAwCdASoYAA4APpE4l0eloyIhMAgAsBIJQBOgBDw9m4EMvW/Y6gAA/vk/REYtIqRHSrn+QLmv0g3SNFns7fyHzTwYEyOZpIqNc5btP2vfi8fj7zrincaM5L35HcknJMNFERhgAAA=",
   "/media/baterias.webp": "data:image/webp;base64,UklGRpgAAABXRUJQVlA4IIwAAAAwBACdASoYABIAPuFgo0yopaMiMBgMARAcCUAToAF6A6EoSTMsy6z/9AAA8dVtdWrJKIqNJTV/RzgUhw2x1Aj46ujkGtLLoyvtuxetIV9Dtrq3iwa1HDRcaweDqSv9QHa7VmVaZrNobR7jTRJdK//y1f+0xNF6esWEQh3HrRZF2/h2t9XDOXj+TBAAAA==",
