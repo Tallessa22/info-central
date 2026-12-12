@@ -12,6 +12,7 @@ export type Article = {
   license?: string
   licenseUrl?: string
   keyPoints?: string[]
+  comparison?: { headers: string[]; rows: string[][]; note?: string }
   video?: { src: string; poster: string; title: string; summary: string }
   status: string
   image: string
@@ -32,6 +33,50 @@ const court = '/media/justica.webp'
 const cc2 = 'https://creativecommons.org/licenses/by/2.0/'
 
 export const articles: Article[] = [
+  {
+    slug: 'salario-minimo-1743-2027', category: 'ECONOMIA / TRABALHO', date: '2026-12-12', publishedAt: '2026-12-12T18:17:11-03:00',
+    title: 'Salário mínimo de 2027 é calculado em R$ 1.743 e aguarda decreto',
+    summary: 'Novo piso representa aumento de R$ 122 e combina INPC de 4,89% com ganho real de 2,5%. Valor ainda precisa ser formalizado por decreto presidencial.',
+    status: 'Valor confirmado à imprensa; decreto ainda não publicado',
+    image: '/media/senado.webp',
+    alt: 'Plenário do Senado Federal, em Brasília, usado para ilustrar o debate sobre o Orçamento e o salário mínimo',
+    caption: 'Plenário do Senado em foto de arquivo. A imagem ilustra o debate orçamentário e não registra o anúncio do novo salário mínimo.',
+    credit: 'Roque de Sá/Agência Senado', creditUrl: 'https://commons.wikimedia.org/wiki/File:2024-03-06_Plen%C3%A1rio_do_Senado_02.jpg', license: 'CC BY 2.0', licenseUrl: cc2,
+    lead: 'O salário mínimo nacional deverá passar de R$ 1.621 para R$ 1.743 em 1º de janeiro de 2027. O valor resulta da política de valorização do piso e foi confirmado pelo Ministério do Planejamento e Orçamento à imprensa em 11 de dezembro, após a divulgação do INPC de novembro. Até a publicação desta matéria, porém, o decreto presidencial que formaliza o novo valor ainda não havia sido localizado.',
+    keyPoints: [
+      'O valor calculado para 2027 é de R$ 1.743, aumento mensal de R$ 122.',
+      'O reajuste combina INPC de 4,89% com ganho real de 2,5%.',
+      'O cálculo foi confirmado pelo Ministério do Planejamento à imprensa, mas ainda aguarda formalização por decreto.',
+    ],
+    comparison: {
+      headers: ['Informação', '2026', '2027'],
+      rows: [
+        ['Salário mínimo mensal', 'R$ 1.621', 'R$ 1.743'],
+        ['Diferença mensal', '—', 'R$ 122'],
+        ['Reajuste nominal', '—', 'Aproximadamente 7,53%'],
+        ['Parcela previdenciária do MEI (5%)', 'R$ 81,05', 'R$ 87,15'],
+      ],
+      note: 'O valor de 2027 e seus efeitos dependem da formalização do novo piso. O DAS do MEI pode incluir também ICMS e/ou ISS.',
+    },
+    sections: [
+      { heading: 'Como o novo valor foi calculado', paragraphs: ['A política de valorização considera o INPC acumulado nos 12 meses encerrados em novembro e o crescimento real do Produto Interno Bruto de dois anos antes. O INPC ficou em 4,89%, segundo o IBGE. Para 2027, entra também o crescimento de 2,5% do PIB de 2025.', 'A aplicação composta dos dois percentuais sobre R$ 1.621 resulta em R$ 1.742,77. Com o arredondamento previsto na regra, o piso chega a R$ 1.743. O valor ficou R$ 2 acima dos R$ 1.741 estimados na proposta de Orçamento enviada em agosto.'] },
+      { heading: 'Aumento nominal e ganho real', paragraphs: ['O reajuste nominal é a variação total entre o piso antigo e o novo: aproximadamente 7,53%. Já o ganho real é a parte que fica acima da inflação e foi limitado a 2,5% no cálculo.', 'A correção pelo INPC busca recompor o aumento do custo de vida. O ganho real procura ampliar o poder de compra, mas o efeito percebido por cada família depende de quanto seus gastos com alimentação, moradia, transporte, energia e outros itens subiram.'] },
+      { heading: 'O que muda para trabalhadores', paragraphs: ['Quem recebe exatamente o piso nacional deverá passar a receber R$ 1.743 depois da entrada em vigor do novo valor. Trabalhadores que ganham acima do mínimo não recebem automaticamente reajuste de 7,53%: nesses casos, o aumento depende de contrato, convenção coletiva, acordo trabalhista ou política salarial da empresa.'] },
+      { heading: 'Aposentadorias, pensões e BPC', paragraphs: ['Aposentadorias e pensões do INSS vinculadas ao salário mínimo deverão acompanhar o novo piso. Benefícios acima do mínimo seguem outra regra e são corrigidos pelo INPC acumulado no ano, cujo resultado completo depende da inflação de dezembro.', 'O Benefício de Prestação Continuada, pago a pessoas idosas e pessoas com deficiência que atendam aos requisitos legais, também corresponde a um salário mínimo e deverá passar para R$ 1.743. O piso também é referência para o critério de renda do programa.'] },
+      { heading: 'Seguro-desemprego e MEI', paragraphs: ['A parcela mínima do seguro-desemprego não pode ficar abaixo do salário mínimo. Com a formalização do novo piso, o mínimo do benefício deverá acompanhar os R$ 1.743. As demais faixas e o teto dependem da tabela que será divulgada pelo governo.', 'A parcela previdenciária do MEI equivale a 5% do salário mínimo. Considerando R$ 1.743, ela passa de R$ 81,05 para R$ 87,15. O valor total do DAS pode ser maior porque, conforme a atividade, também inclui ICMS e/ou ISS.'] },
+      { heading: 'O valor já está oficialmente em vigor?', paragraphs: ['Ainda não. O resultado de R$ 1.743 pode ser calculado com os indicadores previstos na legislação e foi confirmado pelo Ministério do Planejamento a veículos de imprensa. Porém, o decreto presidencial que formaliza o valor mensal, diário, por hora e a data de vigência ainda não havia sido localizado até a publicação desta matéria.', 'A formulação mais precisa neste momento é que o valor foi calculado e confirmado à imprensa, mas ainda aguarda oficialização. A Info Central atualizará esta matéria quando o decreto for publicado.'] },
+    ],
+    sources: [
+      { name: 'IBGE · Índice Nacional de Preços ao Consumidor', url: 'https://www.ibge.gov.br/estatisticas/economicas/precos-e-custos/9258-indice-nacional-de-precos-ao-consumidor.html' },
+      { name: 'Ministério da Fazenda · Informativo do INPC de novembro de 2026', url: 'https://www.gov.br/fazenda/pt-br/central-de-conteudo/publicacoes/conjuntura-economica/inflacao/2026/informativo-inpc-nov2026.html' },
+      { name: 'Ministério do Planejamento · Projeto de Orçamento de 2027', url: 'https://www.gov.br/planejamento/pt-br/assuntos/noticias/2026/agosto/governo-federal-apresenta-projeto-de-orcamento-de-2027-com-previsao-de-superavit-primario-de-r-18-6-bilhoes' },
+      { name: 'Planalto · Lei nº 14.663/2023', url: 'https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/lei/l14663.htm' },
+      { name: 'INSS · Tabela de contribuição mensal', url: 'https://www.gov.br/inss/pt-br/direitos-e-deveres/inscricao-e-contribuicao/tabela-de-contribuicao-mensal' },
+      { name: 'Ministério do Desenvolvimento Social · Perguntas sobre o BPC', url: 'https://www.gov.br/mds/pt-br/acoes-e-programas/beneficio-de-prestacao-continuada-bpc/duvidas-frequentes' },
+      { name: 'InfoMoney · Confirmação atribuída ao Ministério do Planejamento', url: 'https://www.infomoney.com.br/brasil/governo-confirma-salario-minimo-de-r-1-743-em-2027-veja-o-que-muda-com-o-novo-piso/' },
+    ],
+    related: ['ajuste-fiscal-emendas', 'cide-digital-compras-online', 'stf-pautas-bomba-sumula'],
+  },
   {
     slug: 'stf-pautas-bomba-sumula', category: 'STF / DINHEIRO PÚBLICO', date: '2026-12-12', publishedAt: '2026-12-12',
     title: 'STF julga trava contra “pautas-bomba”; placar parcial foi de 2 a 0 em 11/12',
