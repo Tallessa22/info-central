@@ -136,7 +136,7 @@ export default function ArticlePage({ params }: ArticlePageProps) {
               <ul>{item.keyPoints.map((point) => <li key={point}>{point}</li>)}</ul>
             </section>}
             {item.comparison && <section className={styles.articleSection} aria-labelledby="comparativo">
-              <h2 id="comparativo">Comparação entre 2026 e 2027</h2>
+              <h2 id="comparativo">{item.comparison.title ?? 'Comparação entre 2026 e 2027'}</h2>
               <div className={styles.tableWrap}>
                 <table className={styles.comparisonTable}>
                   <thead><tr>{item.comparison.headers.map((header) => <th key={header} scope="col">{header}</th>)}</tr></thead>

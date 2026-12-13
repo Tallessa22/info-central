@@ -12,7 +12,7 @@ export type Article = {
   license?: string
   licenseUrl?: string
   keyPoints?: string[]
-  comparison?: { headers: string[]; rows: string[][]; note?: string }
+  comparison?: { title?: string; headers: string[]; rows: string[][]; note?: string }
   video?: { src: string; poster: string; title: string; summary: string }
   status: string
   image: string
@@ -33,6 +33,69 @@ const court = '/media/justica.webp'
 const cc2 = 'https://creativecommons.org/licenses/by/2.0/'
 
 export const articles: Article[] = [
+  {
+    slug: 'coreia-do-norte-exercito-de-hackers', category: 'MUNDO / TECNOLOGIA', date: '2026-12-13', publishedAt: '2026-12-13T01:44:09-03:00',
+    title: 'Como a Coreia do Norte construiu um exército de hackers capaz de roubar bilhões',
+    summary: 'Seleção de estudantes desde a adolescência, treinamento especializado e incentivos do governo ajudam a explicar a formação das equipes de operações digitais de Kim Jong-un.',
+    status: 'Segurança internacional',
+    image: '/media/coreia-do-norte-hackers.webp',
+    alt: 'Ilustração de Kim Jong-un ao lado da bandeira norte-coreana e de operadores diante de computadores',
+    caption: 'Montagem ilustrativa gerada por inteligência artificial. A imagem não retrata uma operação real.',
+    credit: 'Info Central',
+    lead: 'Em um país onde o acesso à internet é restrito para a maioria da população, um grupo de adolescentes recebe formação avançada em computação. É nessa seleção escolar que começa a trajetória de parte dos especialistas que atuam em operações de espionagem e ataques financeiros atribuídos à Coreia do Norte.',
+    keyPoints: [
+      'Segundo fontes ouvidas pela Reuters, cerca de 200 jovens são selecionados por ano para estudar engenharia da computação. Só uma parcela segue para as equipes de hackers.',
+      'Em 2024, a inteligência sul-coreana estimou em 8.400 o número de pessoas envolvidas nas operações de guerra cibernética do país.',
+      'O FBI atribuiu à Coreia do Norte o roubo de mais de US$ 6 bilhões em ativos digitais da Binance em outubro de 2026. O governo norte-coreano negou envolvimento.',
+    ],
+    comparison: {
+      title: 'Três roubos de ativos digitais atribuídos à Coreia do Norte',
+      headers: ['Ano', 'Empresa atingida', 'Valor aproximado'],
+      rows: [['2024', 'DMM Bitcoin', 'US$ 308 milhões'], ['2025', 'Bybit', 'US$ 1,5 bilhão'], ['2026', 'Binance', 'US$ 6,3 bilhões']],
+      note: 'Fontes: FBI e Reuters. Os valores indicam o volume de ativos roubados. Não se sabe quanto desse total chegou ao governo norte-coreano.',
+    },
+    sections: [
+      { heading: 'O treinamento começa na escola', paragraphs: [
+        'Há mais de uma década, o governo seleciona estudantes de alto desempenho para estudar engenharia da computação, segundo uma investigação publicada pela Reuters em 6 de novembro de 2026.',
+        'A agência ouviu especialistas e norte-coreanos que deixaram o país. Entre eles está Kim Heung-kwang, que participou da formação de hackers a serviço do Estado antes de fugir para a Coreia do Sul em 2004.',
+        'Os relatos descrevem uma trajetória que vai das salas de aula a unidades com apoio estatal. A estimativa de 8.400 pessoas abrange o conjunto das operações cibernéticas e não indica quantas delas atuam em ataques financeiros.',
+      ] },
+      { heading: 'Apartamentos e recompensas em moeda estrangeira', paragraphs: [
+        'Os profissionais que se destacam podem receber bonificações em moeda estrangeira e apartamentos na capital, Pyongyang. Segundo relatos reunidos pela Reuters, alguns imóveis chegam a 132 metros quadrados e podem abrigar também os pais do profissional.',
+        'Entre os incentivos relatados estão ainda a possibilidade de ingressar no partido governante e oportunidades de ascensão social para as famílias.',
+      ] },
+      { heading: 'Quem são os grupos ligados ao governo?', paragraphs: [
+        'Em 2019, o Departamento do Tesouro dos Estados Unidos anunciou sanções contra três grupos que, segundo o órgão, estão ligados ao serviço de inteligência militar norte-coreano.',
+        'O Lazarus Group é associado a operações de espionagem e ataques digitais. O Tesouro aponta o Bluenoroff como um grupo especializado na obtenção de recursos financeiros e atribui ao Andariel ações contra instituições públicas e privadas.',
+      ] },
+      { heading: 'Por que as corretoras de criptomoedas entraram na mira', paragraphs: [
+        'As corretoras concentram grandes volumes de ativos digitais de seus clientes. Somados, os roubos na DMM Bitcoin, na Bybit e na Binance ultrapassam US$ 8 bilhões, segundo os valores divulgados pelo FBI e pela Reuters.',
+        'O maior dos três ocorreu em outubro de 2026. O FBI atribuiu o ataque à Binance a agentes norte-coreanos. Em resposta, o governo de Pyongyang negou participação e classificou a acusação americana como uma provocação, segundo a Associated Press.',
+      ] },
+      { heading: 'Para onde vai o dinheiro?', paragraphs: [
+        'Sob sanções internacionais, a Coreia do Norte enfrenta restrições comerciais e financeiras. Uma das questões investigadas por especialistas das Nações Unidas é se os recursos obtidos em ataques digitais ajudam a financiar os programas de armamentos do país.',
+        'Em relatório de 2024, o painel de especialistas da ONU informou que investigava 58 ataques suspeitos contra empresas do setor de criptomoedas entre 2017 e 2023. Os casos envolviam cerca de US$ 3 bilhões e são anteriores aos três episódios da tabela.',
+        'O acesso limitado a informações internas do país dificulta a verificação independente do destino dos recursos.',
+      ] },
+      { heading: 'Como isso pode afetar os brasileiros?', paragraphs: [
+        'Quem mantém ativos em uma corretora internacional pode sentir os efeitos de um ataque mesmo a milhares de quilômetros da sede da empresa. Se a plataforma suspender saques durante uma investigação, por exemplo, o cliente poderá ficar temporariamente sem acesso ao dinheiro.',
+        'O prejuízo de uma corretora não se traduz automaticamente em perda para cada investidor. O impacto depende, entre outros fatores, de quais ativos foram atingidos e da capacidade da empresa de recompor os saldos.',
+      ] },
+      { heading: 'Uma nova dimensão das disputas internacionais', paragraphs: [
+        'Para os governos que investigam os ataques, identificar os responsáveis é apenas uma etapa. Rastrear os valores, recuperar ativos e esclarecer quem recebeu os recursos exige cooperação entre autoridades e empresas de diferentes países.',
+      ] },
+    ],
+    sources: [
+      { name: 'Reuters — Seleção de estudantes e formação das equipes', url: 'https://www.reuters.com/world/asia-pacific/north-koreas-army-world-class-hackers-is-secret-weapon-that-took-down-binance-2026-11-06/' },
+      { name: 'FBI — DMM Bitcoin', url: 'https://www.fbi.gov/news/press-releases/fbi-dc3-and-npa-identification-of-north-korean-cyber-actors-tracked-as-tradertraitor-responsible-for-theft-of-308-million-from-bitcoindmmcom' },
+      { name: 'FBI — Bybit', url: 'https://www.fbi.gov/investigate/cyber/alerts/2025/north-korea-responsible-for-1-5-billion-bybit-hack' },
+      { name: 'FBI — Binance', url: 'https://www.fbi.gov/investigate/cyber/alerts/2026/north-korea-responsible-for-6-billion-binance-attack' },
+      { name: 'Tesouro dos EUA — Sanções contra três grupos', url: 'https://home.treasury.gov/news/press-releases/sm774' },
+      { name: 'ONU — Relatório S/2024/215', url: 'https://digitallibrary.un.org/record/4041323/files/S_2024_215-EN.pdf' },
+      { name: 'Associated Press — Governo norte-coreano nega participação', url: 'https://apnews.com/article/01c9b80d938dd67c747e268c410f265d' },
+    ],
+    related: ['pl-big-techs-cade', 'cide-digital-compras-online'],
+  },
   {
     slug: 'salario-minimo-1743-2027', category: 'ECONOMIA / TRABALHO', date: '2026-12-12', publishedAt: '2026-12-12T18:17:11-03:00',
     title: 'Salário mínimo de 2027 é calculado em R$ 1.743 e aguarda decreto',
