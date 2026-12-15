@@ -38,16 +38,16 @@ export const articles: Article[] = [
     "category": "STF / TRABALHO",
     "date": "2026-12-14",
     "publishedAt": "2026-12-14",
-    "title": "STF tem 3 votos para manter início da transição para a escala 5×2 em 16 de dezembro",
-    "summary": "Dino, Moraes e Cármen Lúcia votaram pela manutenção do calendário. A primeira etapa prevê 42 horas semanais e dois descansos remunerados, sem redução salarial. Julgamento segue em andamento.",
+    "title": "STF tem 5 a 0 para manter início da escala 5×2 nesta quarta-feira (16)",
+    "summary": "Gilmar Mendes e Cristiano Zanin acompanharam Flávio Dino, Alexandre de Moraes e Cármen Lúcia. A transição prevê 42 horas semanais e dois descansos remunerados, sem redução salarial. Julgamento segue em andamento.",
     "status": "Julgamento em andamento",
     "image": "/media/escala-5x2-stf.webp",
     "alt": "Ilustração de um trabalhador visto de costas saindo do local de trabalho ao fim do turno",
     "caption": "Imagem ilustrativa gerada com inteligência artificial. Não retrata uma pessoa ou local do caso.",
     "credit": "Info Central",
-    "lead": "O Supremo Tribunal Federal (STF) começou a julgar, em 14 de dezembro, quatro ações sobre a transição da escala 6×1 para a 5×2. Na parcial divulgada pela Folha de S.Paulo no dia 14, três ministros votaram para manter o início da primeira etapa na quarta-feira (16): o relator, Flávio Dino, Alexandre de Moraes e Cármen Lúcia. O placar de 3 a 0 não é uma decisão final do plenário.",
+    "lead": "O Supremo Tribunal Federal (STF) chegou a 5 votos a 0 pela manutenção do cronograma de transição da escala 6×1 para a 5×2 nesta terça-feira (15). Após o voto de Gilmar Mendes, que elevou o placar a 4 a 0 na noite de segunda-feira (14), Cristiano Zanin acompanhou o relator, Flávio Dino, na manhã desta terça. Alexandre de Moraes e Cármen Lúcia também já votaram nesse sentido. A primeira etapa está prevista para quarta-feira (16). O resultado ainda é parcial.",
     "keyPoints": [
-      "A parcial do mérito divulgada em 14 de dezembro era de 3 a 0 pela manutenção do calendário.",
+      "Placar parcial de 5 a 0 em 15 de dezembro. Falta um voto para formar maioria pela manutenção do calendário.",
       "A primeira etapa prevê limite geral de 42 horas semanais e dois dias de descanso remunerado, sem redução salarial.",
       "O julgamento virtual está previsto para terminar às 23h59 de 15 de dezembro, no horário de Brasília."
     ],
@@ -89,12 +89,25 @@ export const articles: Article[] = [
       {
         "name": "Folha de S.Paulo — parcial de 14 de dezembro",
         "url": "https://www1.folha.uol.com.br/mercado/2026/12/stf-comeca-a-julgar-em-plenario-virtual-regras-de-transicao-da-escala-5x2.shtml"
+      },
+      {
+        "name": "Metrópoles — voto de Gilmar Mendes",
+        "url": "https://www.metropoles.com/brasil/com-voto-de-gilmar-stf-tem-4-a-0-para-manter-inicio-da-5x2-na-4a-16-12"
+      },
+      {
+        "name": "Folha de S.Paulo — voto de Cristiano Zanin e placar de 5 a 0",
+        "url": "https://www1.folha.uol.com.br/mercado/2026/12/stf-tem-cinco-votos-contra-adiamento-da-nova-escala-5x2-zanin-acompanha-relator.shtml"
+      },
+      {
+        "name": "Exame — atualização de 15 de dezembro",
+        "url": "https://exame.com/brasil/fim-da-escala-6x1-zanin-segue-dino-e-stf-tem-placar-de-5-a-0/"
       }
     ],
     "related": [
       "salario-minimo-1743-2027",
       "stf-pautas-bomba-sumula"
-    ]
+    ],
+    "updatedAt": "2026-12-15"
   },
   {
     slug: 'coreia-do-norte-exercito-de-hackers', category: 'MUNDO / TECNOLOGIA', date: '2026-12-13', publishedAt: '2026-12-13T01:44:09-03:00',
