@@ -34,6 +34,125 @@ const cc2 = 'https://creativecommons.org/licenses/by/2.0/'
 
 export const articles: Article[] = [
   {
+    "slug": "lula-g20-miami-guerras-15-bilhoes",
+    "category": "MUNDO / ECONOMIA",
+    "date": "2026-12-15",
+    "publishedAt": "2026-12-15T20:54:32-03:00",
+    "title": "Lula pede a palavra no G20, cobra fim das guerras e diz que Brasil gastou quase US$ 15 bilhões",
+    "summary": "Presidente brasileiro se manifestou quando Donald Trump se preparava para encerrar uma sessão em Miami. Lula relacionou os conflitos internacionais ao custo de combustíveis e alimentos.",
+    "status": "Declaração presidencial",
+    "image": "/media/lula-g20-miami-guerras.webp",
+    "alt": "Ilustração fotográfica de caminhão, posto de combustível e porto comercial ao entardecer",
+    "caption": "Imagem ilustrativa gerada com inteligência artificial sobre os impactos econômicos dos conflitos internacionais no transporte e nos combustíveis.",
+    "credit": "Info Central",
+    "lead": "O presidente Luiz Inácio Lula da Silva (PT) pediu a palavra durante uma sessão da cúpula do G20 nesta terça-feira (15), em Miami, nos Estados Unidos, para cobrar o fim das guerras e criticar as prioridades energéticas defendidas pelo governo de Donald Trump. Segundo Lula, o Brasil gastou aproximadamente US$ 15 bilhões para amortecer os efeitos econômicos dos conflitos sobre a população. A cifra corresponde a cerca de R$ 86 bilhões na conversão citada pela Folha de S.Paulo, mas não foi confirmada por um demonstrativo oficial consolidado consultado pela Info Central.",
+    "keyPoints": [
+      "Lula pediu a palavra quando Trump encaminhava o encerramento da sessão e defendeu o fim dos conflitos envolvendo Irã e Rússia.",
+      "Segundo o presidente, o Brasil gastou cerca de US$ 15 bilhões para conter os impactos econômicos da guerra.",
+      "O governo adotou desonerações e subsídios aos combustíveis em 2026. O valor acumulado citado por Lula ainda exige verificação independente."
+    ],
+    "sections": [
+      {
+        "heading": "O momento em que Lula pediu a palavra",
+        "paragraphs": [
+          "Trump alterou a dinâmica da reunião, permitindo que os participantes solicitassem a palavra durante as discussões. Quando se preparava para encerrar a sessão, o secretário de Energia americano, Chris Wright, informou que Lula desejava falar. O anfitrião concedeu a palavra ao presidente brasileiro.",
+          "Lula aproveitou a oportunidade para criticar as prioridades energéticas da cúpula, apontar os efeitos econômicos das guerras e defender soluções diplomáticas."
+        ]
+      },
+      {
+        "heading": "Os quase US$ 15 bilhões mencionados por Lula",
+        "paragraphs": [
+          "O presidente atribuiu o montante às medidas para proteger a população dos efeitos econômicos da guerra. O valor foi relatado no discurso e não deve ser interpretado como um total fiscal independentemente comprovado.",
+          "O Ministério da Fazenda publicou medidas de redução tributária e subvenção para combustíveis ao longo de 2026. Em novembro, por exemplo, estimou em R$ 2,76 bilhões o impacto fiscal da extensão temporária de desonerações de gasolina e etanol. Essa cifra corresponde a uma medida específica, sem comprovar o total citado por Lula."
+        ]
+      },
+      {
+        "heading": "Como uma guerra distante afeta o bolso dos brasileiros?",
+        "paragraphs": [
+          "Instabilidade em regiões produtoras de petróleo ou em rotas comerciais pode pressionar o preço internacional da energia. O aumento do diesel pode encarecer o transporte de mercadorias e, dependendo das condições de mercado, influenciar os preços de alimentos e outros produtos.",
+          "A intensidade do repasse depende de fatores como câmbio, tributos, margens das empresas e demanda. O Banco Central aponta que parte dos custos adicionais pode ser absorvida pelas empresas, ao menos no curto e médio prazo."
+        ]
+      },
+      {
+        "heading": "Lula critica a dependência do petróleo",
+        "paragraphs": [
+          "O presidente também criticou a ausência do debate climático entre as prioridades do G20 e defendeu investimentos em fontes de energia mais limpas. A manifestação expôs diferenças entre a agenda energética brasileira e a defendida pela administração americana."
+        ]
+      },
+      {
+        "heading": "O que acontece agora?",
+        "paragraphs": [
+          "O efeito diplomático das declarações depende das negociações entre os países envolvidos. Não há evidência, nas fontes consultadas, de que a intervenção tenha alterado o curso dos conflitos.",
+          "No Brasil, o acompanhamento dos preços dos combustíveis e dos efeitos fiscais das medidas governamentais ajudará a avaliar os impactos sobre o custo de vida."
+        ]
+      }
+    ],
+    "comparison": {
+      "title": "Medidas adotadas em 2026",
+      "headers": [
+        "Medida",
+        "Objetivo"
+      ],
+      "rows": [
+        [
+          "Subvenções ao diesel",
+          "Atenuar custos de abastecimento e transporte"
+        ],
+        [
+          "Desoneração da gasolina",
+          "Conter pressões sobre preços"
+        ],
+        [
+          "Incentivos ao etanol",
+          "Preservar competitividade"
+        ],
+        [
+          "Subvenção ao GLP importado",
+          "Reduzir impactos sobre consumidores"
+        ]
+      ],
+      "note": "Fontes: Ministério da Fazenda. Medidas de períodos distintos; a tabela não comprova o montante acumulado declarado."
+    },
+    "sources": [
+      {
+        "name": "Folha de S.Paulo — manifestação de Lula no G20",
+        "url": "https://www1.folha.uol.com.br/mundo/2026/12/em-tom-irritado-lula-critica-prioridades-do-g20-cobra-fim-de-guerras-e-enfase-a-crise-do-clima.shtml"
+      },
+      {
+        "name": "Gazeta do Povo — pedido da palavra na sessão",
+        "url": "https://www.gazetadopovo.com.br/mundo/lula-pede-a-palavra-quando-trump-se-preparava-para-encerrar-sessao-do-g20-e-critica-agenda-dos-eua/"
+      },
+      {
+        "name": "Veja — discurso sobre energia e conflitos",
+        "url": "https://veja.abril.com.br/mundo/lula-critica-cerco-energetico-a-cuba-e-chama-foco-no-petroleo-de-veneno-para-economia/"
+      },
+      {
+        "name": "Ministério da Fazenda — medidas para combustíveis",
+        "url": "https://www.gov.br/fazenda/pt-br/assuntos/noticias/2026/setembro/governo-federal-adota-novas-medidas-para-combustiveis-frente-a-oscilacoes-do-petroleo"
+      },
+      {
+        "name": "Ministério da Fazenda — desoneração de gasolina e etanol",
+        "url": "https://www.gov.br/fazenda/pt-br/assuntos/noticias/2026/novembro/governo-federal-prorroga-ate-9-de-dezembro-a-desoneracao-da-gasolina-e-do-etanol/"
+      },
+      {
+        "name": "Banco Central — relatório de política monetária de setembro de 2026",
+        "url": "https://aprendervalor.bcb.gov.br/content/ri/relatorioinflacao/202609/rpm202609b6p.pdf#page=5"
+      },
+      {
+        "name": "Agência Brasil — participação brasileira no G20",
+        "url": "https://agenciabrasil.ebc.com.br/internacional/noticia/2026-12/lula-viaja-para-o-g20-e-preve-reunioes-com-china-mexico-e-canada"
+      },
+      {
+        "name": "Reuters — divergências climáticas",
+        "url": "https://www.bol.uol.com.br/noticias/2026/12/15/lula-cobra-paises-do-g20-por-ignorarem-discussao-sobre-clima.htm"
+      }
+    ],
+    "related": [
+      "salario-minimo-1743-2027",
+      "escala-5x2-stf"
+    ]
+  },
+  {
     "slug": "escala-5x2-stf",
     "category": "STF / TRABALHO",
     "date": "2026-12-14",
