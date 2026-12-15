@@ -34,6 +34,69 @@ const cc2 = 'https://creativecommons.org/licenses/by/2.0/'
 
 export const articles: Article[] = [
   {
+    "slug": "escala-5x2-stf",
+    "category": "STF / TRABALHO",
+    "date": "2026-12-14",
+    "publishedAt": "2026-12-14",
+    "title": "STF tem 3 votos para manter início da transição para a escala 5×2 em 16 de dezembro",
+    "summary": "Dino, Moraes e Cármen Lúcia votaram pela manutenção do calendário. A primeira etapa prevê 42 horas semanais e dois descansos remunerados, sem redução salarial. Julgamento segue em andamento.",
+    "status": "Julgamento em andamento",
+    "image": "/media/escala-5x2-stf.webp",
+    "alt": "Ilustração de um trabalhador visto de costas saindo do local de trabalho ao fim do turno",
+    "caption": "Imagem ilustrativa gerada com inteligência artificial. Não retrata uma pessoa ou local do caso.",
+    "credit": "Info Central",
+    "lead": "O Supremo Tribunal Federal (STF) começou a julgar, em 14 de dezembro, quatro ações sobre a transição da escala 6×1 para a 5×2. Na parcial divulgada pela Folha de S.Paulo no dia 14, três ministros votaram para manter o início da primeira etapa na quarta-feira (16): o relator, Flávio Dino, Alexandre de Moraes e Cármen Lúcia. O placar de 3 a 0 não é uma decisão final do plenário.",
+    "keyPoints": [
+      "A parcial do mérito divulgada em 14 de dezembro era de 3 a 0 pela manutenção do calendário.",
+      "A primeira etapa prevê limite geral de 42 horas semanais e dois dias de descanso remunerado, sem redução salarial.",
+      "O julgamento virtual está previsto para terminar às 23h59 de 15 de dezembro, no horário de Brasília."
+    ],
+    "sections": [
+      {
+        "heading": "O que muda para quem trabalha",
+        "paragraphs": [
+          "O calendário da Emenda Constitucional 141/2026 prevê que, na primeira etapa, o limite geral da jornada passe de 44 para 42 horas por semana, com dois dias de descanso semanal remunerado e sem corte de salário. Isso não significa que as folgas serão sempre no sábado e no domingo.",
+          "A etapa seguinte, de 40 horas semanais, está prevista para 16 de dezembro de 2027."
+        ]
+      },
+      {
+        "heading": "O que o STF está decidindo",
+        "paragraphs": [
+          "A emenda já foi promulgada. O Supremo discute as regras de implementação, não uma proposta ainda à espera de aprovação no Congresso. Uma decisão provisória de novembro manteve o calendário da primeira etapa.",
+          "Na ausência de acordo ou convenção coletiva até 15 de dezembro, a liminar admite distribuir as 42 horas em cinco dias de até 8h24, sem adicional de hora extra pelos 24 minutos excedentes à oitava hora nessa hipótese."
+        ]
+      },
+      {
+        "heading": "O que vem agora",
+        "paragraphs": [
+          "O STF marcou o encerramento do julgamento virtual para 15 de dezembro, às 23h59, no horário de Brasília. Até a conclusão, o placar pode mudar."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "name": "STF — regras de transição e calendário",
+        "url": "https://noticias.stf.jus.br/postsnoticias/entenda-stf-vai-decidir-regras-de-transicao-para-implementacao-da-jornada-5x2/"
+      },
+      {
+        "name": "Câmara dos Deputados — Emenda Constitucional 141/2026",
+        "url": "https://www2.camara.leg.br/legin/fed/emecon/2026/emendaconstitucional-141-16-outubro-2026-800062-norma-pl.html"
+      },
+      {
+        "name": "STF — decisão provisória na ADI 8042",
+        "url": "https://portal.stf.jus.br/processos/downloadPeca.asp?ext=.pdf&id=15392248508#page=13"
+      },
+      {
+        "name": "Folha de S.Paulo — parcial de 14 de dezembro",
+        "url": "https://www1.folha.uol.com.br/mercado/2026/12/stf-comeca-a-julgar-em-plenario-virtual-regras-de-transicao-da-escala-5x2.shtml"
+      }
+    ],
+    "related": [
+      "salario-minimo-1743-2027",
+      "stf-pautas-bomba-sumula"
+    ]
+  },
+  {
     slug: 'coreia-do-norte-exercito-de-hackers', category: 'MUNDO / TECNOLOGIA', date: '2026-12-13', publishedAt: '2026-12-13T01:44:09-03:00',
     title: 'Como a Coreia do Norte construiu um exército de hackers capaz de roubar bilhões',
     summary: 'Seleção de estudantes desde a adolescência, treinamento especializado e incentivos do governo ajudam a explicar a formação das equipes de operações digitais de Kim Jong-un.',
