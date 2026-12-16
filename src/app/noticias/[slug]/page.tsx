@@ -110,10 +110,10 @@ export default function ArticlePage({ params }: ArticlePageProps) {
 
           <figure className={styles.figure}>
             <div className={styles.heroImage}>
-              <Image src={articleImage(item, 1500)} alt={item.alt} fill priority placeholder="blur" blurDataURL={photoBlur(item.image)} sizes="(max-width: 640px) calc(100vw - 36px), (max-width: 970px) calc(100vw - 64px), 920px" />
+              <Image src={articleImage(item, 1500)} alt={item.alt} fill priority style={item.imageType === 'real' ? { objectFit: 'contain' } : undefined} placeholder={photoBlur(item.image) ? 'blur' : 'empty'} blurDataURL={photoBlur(item.image)} sizes="(max-width: 640px) calc(100vw - 36px), (max-width: 970px) calc(100vw - 64px), 920px" />
             </div>
             <figcaption>
-              <span><strong>Imagem ilustrativa.</strong> {item.caption}</span>
+              <span><strong>{item.imageType === 'real' ? 'Imagem real.' : 'Imagem ilustrativa.'}</strong> {item.caption}</span>
               <span className={styles.credit}>Crédito: {item.creditUrl ? <a href={item.creditUrl} target="_blank" rel="noopener noreferrer">{item.credit}</a> : item.credit}{item.licenseUrl && <> · <a href={item.licenseUrl} target="_blank" rel="noopener noreferrer">{item.license}</a> · redimensionada</>}</span>
             </figcaption>
           </figure>

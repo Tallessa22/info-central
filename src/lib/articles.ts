@@ -16,6 +16,7 @@ export type Article = {
   video?: { src: string; poster: string; title: string; summary: string }
   status: string
   image: string
+  imageType?: 'real' | 'illustrative'
   alt: string
   caption: string
   credit: string
@@ -33,6 +34,111 @@ const court = '/media/justica.webp'
 const cc2 = 'https://creativecommons.org/licenses/by/2.0/'
 
 export const articles: Article[] = [
+  {
+    "slug": "bill-kober-98-anos-25-flexoes-guinness",
+    "category": "MUNDO / CURIOSIDADES",
+    "date": "2026-12-16",
+    "publishedAt": "2026-12-16T14:45:07-03:00",
+    "title": "Aos 98 anos, Bill Kober faz 25 flexões seguidas e entra para o Guinness; veja como ele conseguiu",
+    "summary": "Britânico estabeleceu uma nova marca mundial aos 98 anos e 165 dias. O resultado foi divulgado pelo Guinness em 15 de dezembro.",
+    "status": "Recorde confirmado",
+    "image": "/media/bill-kober-98-anos-guinness.webp",
+    "imageType": "real",
+    "alt": "Bill Kober segurando o certificado do Guinness e realizando uma flexão",
+    "caption": "Montagem de duas imagens de Bill Kober, com seu certificado e durante uma flexão.",
+    "credit": "Reprodução / imagem enviada à redação",
+    "lead": "Aos 98 anos e 165 dias, o britânico Bill Kober completou 25 flexões consecutivas e conquistou um título inédito do Guinness World Records. A tentativa ocorreu em Suffolk, na Inglaterra, em 25 de novembro de 2026. O reconhecimento foi divulgado em 15 de dezembro.",
+    "keyPoints": [
+      "Bill Kober tornou-se o primeiro titular da categoria masculina de pessoa mais velha a realizar 25 flexões.",
+      "O feito foi registrado em 25 de novembro, aos 98 anos e 165 dias.",
+      "O britânico costuma fazer duas séries de 20 flexões por dia, segundo relatos publicados sobre sua rotina."
+    ],
+    "sections": [
+      {
+        "heading": "O que exatamente ele conquistou?",
+        "paragraphs": [
+          "A categoria reconhece a idade de quem consegue completar 25 flexões consecutivas. Kober estabeleceu a marca inaugural, sem precisar superar um recordista anterior. O Guinness confirmou o feito em seu canal oficial.",
+          "Nascido em 13 de junho de 1928, o britânico realizou a tentativa diante de apoiadores, que torceram por ele durante o exercício."
+        ]
+      },
+      {
+        "heading": "Veja como ele conseguiu",
+        "paragraphs": [
+          "Kober tem o hábito de praticar flexões desde a juventude. De acordo com a cobertura do portal britânico Men's Health e do jornal local Ipswich.co.uk, ele mantém uma rotina que inclui exercícios frequentes. Faz 20 flexões pela manhã e outras 20 à noite, além de caminhar regularmente, segundo relatos sobre sua preparação.",
+          "O Guinness procurou a família depois de uma reportagem da BBC Suffolk sobre sua rotina de exercícios. A equipe trabalhou com a nora de Kober, Lynne, para organizar a tentativa oficial."
+        ]
+      },
+      {
+        "heading": "As últimas cinco foram as mais difíceis",
+        "paragraphs": [
+          "Embora tenha considerado o feito relativamente fácil, Kober relatou que as últimas cinco repetições foram as mais exigentes. A torcida no local também tornou mais difícil acompanhar a contagem.",
+          "Ele já manifestou interesse em tentar superar sua própria marca quando completar 99 anos. Uma eventual nova tentativa ainda depende de realização e confirmação."
+        ]
+      },
+      {
+        "heading": "Uma curiosidade que chama atenção",
+        "paragraphs": [
+          "O caso mostra uma trajetória pessoal de prática e persistência ao longo de muitos anos. A rotina de Kober é uma experiência individual e não deve ser tratada como uma meta universal de exercício."
+        ]
+      }
+    ],
+    "comparison": {
+      "title": "O recorde em números",
+      "headers": [
+        "Informação",
+        "Registro"
+      ],
+      "rows": [
+        [
+          "Idade na tentativa",
+          "98 anos e 165 dias"
+        ],
+        [
+          "Flexões consecutivas",
+          "25"
+        ],
+        [
+          "Local",
+          "Suffolk, Inglaterra"
+        ],
+        [
+          "Data da tentativa",
+          "25/11/2026"
+        ],
+        [
+          "Divulgação do Guinness",
+          "15/12/2026"
+        ]
+      ],
+      "note": "Fonte: Guinness World Records e cobertura local."
+    },
+    "sources": [
+      {
+        "name": "Guinness World Records — vídeo oficial",
+        "url": "https://www.youtube.com/watch?v=XAFWvGtCHBo"
+      },
+      {
+        "name": "Suffolk Coast News — categoria e tentativa",
+        "url": "https://www.suffolkcoastnews.co.uk/bill-kober-guinness-world-record-press-ups/"
+      },
+      {
+        "name": "Ipswich.co.uk — relato sobre o novo recorde",
+        "url": "https://www.ipswich.co.uk/suffolk-man-98-sets-guinness-world-record-for-25-press-ups-in-a-row/"
+      },
+      {
+        "name": "Men’s Health — rotina de exercícios",
+        "url": "https://www.menshealth.com/uk/fitness/a74716810/98-year-old-bill-kober-push-up-world-record/"
+      },
+      {
+        "name": "The Independent — declaração e contexto",
+        "url": "https://www.the-independent.com/news/uk/home-news/bill-kober-press-ups-guinness-world-records-b3102570.html"
+      }
+    ],
+    "related": [
+      "lula-g20-miami-guerras-15-bilhoes",
+      "escala-5x2-stf"
+    ]
+  },
   {
     "slug": "lula-g20-miami-guerras-15-bilhoes",
     "category": "MUNDO / ECONOMIA",
