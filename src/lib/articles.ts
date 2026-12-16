@@ -157,38 +157,38 @@ export const articles: Article[] = [
     "category": "STF / TRABALHO",
     "date": "2026-12-14",
     "publishedAt": "2026-12-14",
-    "title": "STF tem 5 a 0 para manter início da escala 5×2 nesta quarta-feira (16)",
-    "summary": "Gilmar Mendes e Cristiano Zanin acompanharam Flávio Dino, Alexandre de Moraes e Cármen Lúcia. A transição prevê 42 horas semanais e dois descansos remunerados, sem redução salarial. Julgamento segue em andamento.",
-    "status": "Julgamento em andamento",
+    "title": "STF encerra julgamento por 7 a 3 e mantém início da transição para a escala 5×2",
+    "summary": "A primeira etapa começa em 16 de dezembro, com limite geral de 42 horas semanais e dois dias de descanso remunerado, sem redução salarial.",
+    "status": "Julgamento concluído",
     "image": "/media/escala-5x2-stf.webp",
     "alt": "Ilustração de um trabalhador visto de costas saindo do local de trabalho ao fim do turno",
     "caption": "Imagem ilustrativa gerada com inteligência artificial. Não retrata uma pessoa ou local do caso.",
     "credit": "Info Central",
-    "lead": "O Supremo Tribunal Federal (STF) chegou a 5 votos a 0 pela manutenção do cronograma de transição da escala 6×1 para a 5×2 nesta terça-feira (15). Após o voto de Gilmar Mendes, que elevou o placar a 4 a 0 na noite de segunda-feira (14), Cristiano Zanin acompanhou o relator, Flávio Dino, na manhã desta terça. Alexandre de Moraes e Cármen Lúcia também já votaram nesse sentido. A primeira etapa está prevista para quarta-feira (16). O resultado ainda é parcial.",
+    "lead": "O Supremo Tribunal Federal (STF) concluiu em 15 de dezembro o julgamento sobre a transição da escala 6×1 para a 5×2. Por 7 votos a 3, prevaleceu o voto do relator, ministro Flávio Dino, e foi mantido o início da primeira etapa em 16 de dezembro de 2026. O limite geral cai de 44 para 42 horas semanais, com dois dias de descanso remunerado e sem redução salarial.",
     "keyPoints": [
-      "Placar parcial de 5 a 0 em 15 de dezembro. Falta um voto para formar maioria pela manutenção do calendário.",
-      "A primeira etapa prevê limite geral de 42 horas semanais e dois dias de descanso remunerado, sem redução salarial.",
-      "O julgamento virtual está previsto para terminar às 23h59 de 15 de dezembro, no horário de Brasília."
+      "O julgamento foi concluído em 15 de dezembro. O voto do relator prevaleceu por 7 a 3.",
+      "A primeira etapa da transição começa em 16 de dezembro de 2026, com limite geral de 42 horas por semana.",
+      "O calendário prevê a redução do limite geral para 40 horas semanais em 16 de dezembro de 2027."
     ],
     "sections": [
       {
         "heading": "O que muda para quem trabalha",
         "paragraphs": [
-          "O calendário da Emenda Constitucional 141/2026 prevê que, na primeira etapa, o limite geral da jornada passe de 44 para 42 horas por semana, com dois dias de descanso semanal remunerado e sem corte de salário. Isso não significa que as folgas serão sempre no sábado e no domingo.",
-          "A etapa seguinte, de 40 horas semanais, está prevista para 16 de dezembro de 2027."
+          "Na primeira etapa da Emenda Constitucional 141/2026, o limite geral da jornada cai de 44 para 42 horas por semana. São dois dias de descanso remunerado, sem corte de salário. As folgas não precisam cair sempre no sábado e no domingo.",
+          "A passagem para o limite geral de 40 horas por semana está prevista para 16 de dezembro de 2027."
         ]
       },
       {
-        "heading": "O que o STF está decidindo",
+        "heading": "O que o STF decidiu",
         "paragraphs": [
-          "A emenda já foi promulgada. O Supremo discute as regras de implementação, não uma proposta ainda à espera de aprovação no Congresso. Uma decisão provisória de novembro manteve o calendário da primeira etapa.",
-          "Na ausência de acordo ou convenção coletiva até 15 de dezembro, a liminar admite distribuir as 42 horas em cinco dias de até 8h24, sem adicional de hora extra pelos 24 minutos excedentes à oitava hora nessa hipótese."
+          "A emenda já havia sido promulgada pelo Congresso. Ao analisar em conjunto as ADIs 8041, 8042, 8051 e 8052, o STF examinou as regras de implementação e manteve o cronograma da mudança.",
+          "Durante a transição, na ausência de acordo ou convenção coletiva, o voto vencedor admite distribuir as 42 horas em cinco jornadas de até 8 horas e 24 minutos. Nessa hipótese, os 24 minutos além da oitava hora não geram automaticamente adicional de hora extra."
         ]
       },
       {
         "heading": "O que vem agora",
         "paragraphs": [
-          "O STF marcou o encerramento do julgamento virtual para 15 de dezembro, às 23h59, no horário de Brasília. Até a conclusão, o placar pode mudar."
+          "A primeira etapa começa em 16 de dezembro de 2026. A distribuição dos horários e das folgas deve observar as regras aplicáveis à categoria e os acordos ou convenções coletivas, quando houver."
         ]
       }
     ],
@@ -202,31 +202,24 @@ export const articles: Article[] = [
         "url": "https://www2.camara.leg.br/legin/fed/emecon/2026/emendaconstitucional-141-16-outubro-2026-800062-norma-pl.html"
       },
       {
-        "name": "STF — decisão provisória na ADI 8042",
-        "url": "https://portal.stf.jus.br/processos/downloadPeca.asp?ext=.pdf&id=15392248508#page=13"
+        "name": "STF — ADI 8041, uma das ações do julgamento conjunto",
+        "url": "https://portal.stf.jus.br/processos/detalhe.asp?incidente=7740896"
       },
       {
-        "name": "Folha de S.Paulo — parcial de 14 de dezembro",
-        "url": "https://www1.folha.uol.com.br/mercado/2026/12/stf-comeca-a-julgar-em-plenario-virtual-regras-de-transicao-da-escala-5x2.shtml"
-      },
-      {
-        "name": "Metrópoles — voto de Gilmar Mendes",
-        "url": "https://www.metropoles.com/brasil/com-voto-de-gilmar-stf-tem-4-a-0-para-manter-inicio-da-5x2-na-4a-16-12"
-      },
-      {
-        "name": "Folha de S.Paulo — voto de Cristiano Zanin e placar de 5 a 0",
+        "name": "Folha de S.Paulo — resultado do julgamento",
         "url": "https://www1.folha.uol.com.br/mercado/2026/12/stf-tem-cinco-votos-contra-adiamento-da-nova-escala-5x2-zanin-acompanha-relator.shtml"
       },
       {
-        "name": "Exame — atualização de 15 de dezembro",
-        "url": "https://exame.com/brasil/fim-da-escala-6x1-zanin-segue-dino-e-stf-tem-placar-de-5-a-0/"
+        "name": "Terra, com informações do Estadão Conteúdo — placar e regras da transição",
+        "url": "https://www.terra.com.br/economia/stf-tem-6-a-2-para-que-escala-5x2-comece-na-quarta-julgamento-esta-em-andamento,3e361d1c106f9b4404eaf049af01ae21d63o7tci.html"
       }
     ],
     "related": [
       "salario-minimo-1743-2027",
       "stf-pautas-bomba-sumula"
     ],
-    "updatedAt": "2026-12-15"
+    "updatedAt": "2026-12-16T01:41:48-03:00",
+    "correction": "Resultado final de 7 a 3, com manutenção do início da transição em 16 de dezembro."
   },
   {
     slug: 'coreia-do-norte-exercito-de-hackers', category: 'MUNDO / TECNOLOGIA', date: '2026-12-13', publishedAt: '2026-12-13T01:44:09-03:00',
