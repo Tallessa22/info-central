@@ -35,6 +35,68 @@ const cc2 = 'https://creativecommons.org/licenses/by/2.0/'
 
 export const articles: Article[] = [
   {
+    "slug": "lula-critica-adiamento-escala-5x2",
+    "category": "POLÍTICA",
+    "title": "Lula critica tentativa de empresários de adiar a escala 5×2 no STF",
+    "summary": "Em transmissão com André Janones, presidente defendeu a mudança e disse que governo e sindicatos podem negociar dificuldades de categorias específicas.",
+    "date": "2026-12-20",
+    "publishedAt": "2026-12-20",
+    "status": "Transição em vigor",
+    "image": "/media/lula-critica-adiamento-escala-5x2.webp",
+    "imageType": "real",
+    "alt": "Lula segura um exemplar da Constituição ao lado de parlamentares no Senado",
+    "caption": "Foto de arquivo: Lula na cerimônia de promulgação da emenda sobre o fim da escala 6×1, em 16 de outubro de 2026.",
+    "credit": "Ricardo Stuckert / Lula Oficial",
+    "keyPoints": [
+      "Lula criticou a tentativa de adiar a transição.",
+      "O STF manteve o início da adoção da escala 5×2 em 16 de dezembro.",
+      "A primeira etapa prevê jornada semanal de até 42 horas e dois dias de descanso remunerado."
+    ],
+    "lead": "O presidente Luiz Inácio Lula da Silva (PT) criticou, neste domingo (20), a tentativa de entidades empresariais de adiar no Supremo Tribunal Federal (STF) o início da escala 5×2. A declaração foi feita em transmissão ao vivo com o deputado federal André Janones (Rede-MG). O STF manteve o início da transição em 16 de dezembro.",
+    "sections": [
+      {
+        "heading": "O que Lula disse",
+        "paragraphs": [
+          "Lula afirmou que entidades empresariais tentaram usar o Supremo para atrasar uma mudança comemorada por trabalhadores. Na transmissão, Janones mostrou vídeos de pessoas celebrando a nova escala.",
+          "O presidente reconheceu que podem surgir dificuldades em algumas categorias. Segundo ele, o Ministério do Trabalho e os sindicatos estão preparados para negociar com os empregadores. A fala não anunciou mudança nas regras."
+        ]
+      },
+      {
+        "heading": "O que o STF decidiu",
+        "paragraphs": [
+          "O Supremo analisou ações que questionavam as regras de transição e manteve o dia 16 de dezembro como início da primeira etapa. A redução da jornada vem de uma emenda constitucional promulgada pelo Congresso; o julgamento tratou de como essa mudança começa a valer."
+        ]
+      },
+      {
+        "heading": "O que muda para o trabalhador",
+        "paragraphs": [
+          "Na primeira etapa da transição, o limite semanal passa de 44 para 42 horas, com dois dias de descanso remunerado, sem redução salarial. O teto de 40 horas semanais está previsto para 16 de dezembro de 2027.",
+          "A forma de distribuir as horas pode depender das regras de transição e dos acordos da categoria. A declaração de Lula no domingo não alterou esse calendário."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "name": "UOL — Declarações de Lula na transmissão com André Janones",
+        "url": "https://noticias.uol.com.br/politica/ultimas-noticias/2026/12/20/lamento-que-empresarios-tenham-tentado-atrasar-a-5x2-no-stf-diz-lula.htm"
+      },
+      {
+        "name": "STF — Decisão sobre o início da transição para a escala 5×2",
+        "url": "https://noticias.stf.jus.br/postsnoticias/stf-tem-maioria-para-manter-inicio-da-jornada-5x2-nesta-quarta-feira-16/"
+      },
+      {
+        "name": "STF — Entenda as regras de transição",
+        "url": "https://noticias.stf.jus.br/postsnoticias/entenda-stf-vai-decidir-regras-de-transicao-para-implementacao-da-jornada-5x2/"
+      }
+    ],
+    "related": [
+      "escala-5x2-stf"
+    ],
+    "creditUrl": "https://commons.wikimedia.org/wiki/File%3A16.10.2026_-_Cerim%C3%B4nia_de_Promulga%C3%A7%C3%A3o_das_Propostas_de_Emenda_%C3%A0_Constitui%C3%A7%C3%A3o_que_P%C3%B5em_Fim_%C3%A0_Escala_de_Trabalho_6x1_e_Estabelecem_a_Aposentadoria_Diferenciada_para_Agentes_%2855593292876%29.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  {
     "slug": "bill-kober-98-anos-25-flexoes-guinness",
     "category": "MUNDO / CURIOSIDADES",
     "date": "2026-12-16",
